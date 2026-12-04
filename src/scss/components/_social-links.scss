@@ -1,3 +1,5 @@
+@use '../generic/variables' as vars;
+
 .socials {
   display: flex;
   flex-wrap: wrap;
@@ -33,9 +35,26 @@
   }
 }
 
-//in the hero the profile links stay a quiet third level under the two buttons
+//in the hero the profile links stay a quiet third level under the two buttons,
+//in even columns (three, two on phones) so the long last link never sits alone on a ragged row
 .socials.quiet {
-  gap: 4px 18px;
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  gap: 4px 22px;
+
+  //the long last link takes two columns, so it doesn't stretch the one it starts in
+  a:last-child {
+    grid-column: span 2;
+  }
+
+  @media (max-width: vars.$mobile) {
+    grid-template-columns: repeat(2, max-content);
+
+    a:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      justify-self: center;
+    }
+  }
 
   a {
     padding: 0;
