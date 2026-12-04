@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-const Typewriter = ({ typingSpeed, isInfinite, sentences, separator = '|', color = '#000000' }) => {
+const Typewriter = ({ typingSpeed, isInfinite, sentences, separator = '|', color }) => {
   const [subText, setSubText] = useState(''),
     speed = typingSpeed ? typingSpeed : 100,
     delTimer1 = useRef(null),

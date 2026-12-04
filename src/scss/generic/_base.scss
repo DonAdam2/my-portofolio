@@ -228,9 +228,7 @@ main:focus,
 //cards are close in tone to the light background, a soft shadow lifts them off it
 :root[data-theme='light']
   :is(.card, .post, .track, .agents, .skill-group, .education-card, .featured, .stats, .contact) {
-  box-shadow:
-    0 1px 2px rgba(42, 33, 26, 0.05),
-    0 10px 28px rgba(42, 33, 26, 0.06);
+  box-shadow: var(--shadow-card);
 }
 
 //terracotta text needs a darker shade on the light theme's tinted hover fills to keep 4.5:1
