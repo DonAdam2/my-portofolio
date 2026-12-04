@@ -82,10 +82,14 @@
 }
 
 .repos {
+  //the last row's tap areas reach past its edge, so they sit above the next section
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  //rows sit 44px apart, so the chips' tap areas don't overlap
+  gap: 11px 10px;
   margin-top: 22px;
   color: var(--muted);
   font-size: var(--text-sm);
@@ -134,15 +138,12 @@
   z-index: 1;
 }
 
-.post:has(.post-title-link:focus-visible) {
-  border-color: var(--gold);
-}
-
 .post-title-link:focus-visible {
   outline: none;
 }
 
 .post:has(.post-title-link:focus-visible) {
+  border-color: var(--gold);
   outline: 2px solid var(--gold);
   outline-offset: 3px;
 }
