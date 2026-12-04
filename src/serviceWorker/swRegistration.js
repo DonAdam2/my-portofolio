@@ -22,8 +22,9 @@ export default async function registerServiceWorker() {
     // a new deploy waits until every tab closes, so activate it at once and reload into it,
     // otherwise returning visitors keep seeing the old cached site
     wb.addEventListener('waiting', () => wb.messageSkipWaiting());
-    wb.addEventListener('controlling', ({ isUpdate }) => {
-      if (isUpdate) window.location.reload();
+    // isExternal: the new worker was found later on, or this tab installed the first one
+    wb.addEventListener('controlling', ({ isUpdate, isExternal }) => {
+      if (isUpdate || isExternal) window.location.reload();
       else cacheLoadedAssets(wb);
     });
 
