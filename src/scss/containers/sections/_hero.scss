@@ -1,11 +1,12 @@
 @use '../../generic/variables' as vars;
+@use '../../generic/mixins';
 
 .hero {
   position: relative;
   overflow: hidden;
 
   h1 {
-    font-size: clamp(2.75rem, 6.4vw, 5rem);
+    font-size: mixins.fluid-size(2.75rem, 6.4vw, 5rem);
     line-height: 1.02;
     margin: 22px 0 18px;
   }
@@ -57,7 +58,7 @@
 }
 
 .role {
-  font-size: clamp(1.1875rem, 2.2vw, 1.5rem);
+  font-size: mixins.fluid-size(1.1875rem, 2.2vw, 1.5rem);
   font-weight: 600;
   margin: 0 0 14px;
 

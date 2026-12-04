@@ -1,3 +1,5 @@
+@use '../../generic/mixins';
+
 .not-found {
   min-height: 100vh;
   display: flex;
@@ -9,7 +11,7 @@
   text-align: center;
 
   h1 {
-    font-size: clamp(2rem, 5vw, 3.25rem);
+    font-size: mixins.fluid-size(2rem, 5vw, 3.25rem);
   }
 
   p {

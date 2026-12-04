@@ -1,3 +1,5 @@
+@use 'sass:math';
+
 //grows a control's tap area to 44px high without changing how it looks
 @mixin touch-target {
   position: relative;
@@ -9,4 +11,14 @@
     height: 44px;
     transform: translateY(-50%);
   }
+}
+
+//a display size that follows the screen width, and still doubles with the visitor's text size:
+//the rem term is zero at the default 16px, so it only adds size once text is enlarged
+@function fluid-size($min, $viewport-size, $max) {
+  @return clamp(
+    #{$min},
+    calc(#{$viewport-size} + (1rem - 16px) * #{math.div($max, 1rem)}),
+    #{$max}
+  );
 }
