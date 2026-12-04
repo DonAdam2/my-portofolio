@@ -95,6 +95,8 @@ const Header = () => {
       </header>
       <nav
         id="mobile-nav"
+        //focusable, so a tap on the panel's padding keeps focus inside the menu
+        tabIndex={-1}
         className={`mobile-nav ${isMenuOpen ? 'open' : ''}`}
         aria-label="Main (mobile)"
         inert={!isMenuOpen}
