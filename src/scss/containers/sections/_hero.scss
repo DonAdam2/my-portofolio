@@ -37,7 +37,7 @@
   padding: 7px 14px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  font-size: 13px;
+  font-size: var(--text-xs);
   color: var(--muted);
   background: var(--surface);
   text-wrap: balance;
@@ -77,13 +77,13 @@
 }
 
 .lead {
-  font-size: 18px;
+  font-size: var(--text-lg);
   color: var(--muted);
   max-width: 560px;
   margin: 0 0 30px;
 
   @media (max-width: vars.$mobile) {
-    font-size: 16.5px;
+    font-size: var(--text-md);
   }
 }
 
@@ -115,7 +115,7 @@
   left: 50%;
   bottom: 18px;
   transform: translateX(-50%);
-  font-size: 12px;
+  font-size: var(--text-2xs);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--muted);

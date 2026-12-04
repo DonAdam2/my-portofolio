@@ -78,11 +78,12 @@
   border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
 
   h3 {
+    font: 700 var(--text-xl) / 1.2 var(--font-display);
     margin: 4px 0 8px;
-    font-size: 19px;
   }
 
   p {
+    max-width: 68ch;
     margin: 0 0 14px;
     color: var(--muted);
   }
@@ -96,7 +97,7 @@
 .agents-icon {
   width: 46px;
   height: 46px;
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   display: grid;
   place-items: center;
   background: var(--chip);
@@ -126,7 +127,7 @@
 
 .milestone {
   padding: 18px 18px 20px;
-  border-radius: 14px;
+  border-radius: var(--radius-sm);
   border: 1px dashed var(--line);
   background: var(--bg-2);
 
@@ -136,7 +137,7 @@
   }
 
   time {
-    font-size: 12px;
+    font-size: var(--text-2xs);
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--gold);
@@ -145,12 +146,12 @@
 
   h4 {
     margin: 6px 0 4px;
-    font-size: 15px;
+    font-size: var(--text-md);
   }
 
   p {
     margin: 0;
-    font-size: 13.5px;
+    font-size: var(--text-sm);
     color: var(--muted);
   }
 }

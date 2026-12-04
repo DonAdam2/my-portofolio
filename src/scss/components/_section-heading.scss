@@ -1,10 +1,8 @@
-@use '../generic/variables' as vars;
-
 .section-heading {
   display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 24px;
+  flex-direction: column;
+  align-items: start;
+  gap: 16px;
   margin-bottom: 40px;
 
   h2 {
@@ -13,15 +11,11 @@
     margin-top: 12px;
   }
 
+  //sits under its title instead of floating at the far side of the page
   p {
-    max-width: 460px;
+    max-width: 60ch;
     color: var(--muted);
     margin: 0;
-  }
-
-  @media (max-width: vars.$tablet) {
-    flex-direction: column;
-    align-items: start;
   }
 }
 

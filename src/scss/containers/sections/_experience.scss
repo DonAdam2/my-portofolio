@@ -104,17 +104,17 @@
   }
 
   h3 {
-    font-size: 19px;
+    font-size: var(--text-xl);
   }
 
   .where {
     color: var(--gold);
     font-weight: 600;
-    font-size: 14px;
+    font-size: var(--text-sm);
   }
 
   time {
-    font-size: 13.5px;
+    font-size: var(--text-sm);
     color: var(--muted);
     font-variant-numeric: tabular-nums;
   }
@@ -175,7 +175,7 @@
 
   summary:focus-visible {
     outline-offset: 6px;
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
   }
 
   h3 {
@@ -225,7 +225,7 @@
   left: calc(100% + 10px);
   top: 50%;
   white-space: nowrap;
-  font: 500 12.5px var(--font-body);
+  font: 500 var(--text-xs) var(--font-body);
   color: var(--muted);
   opacity: 0;
   transform: translate(-4px, -50%);

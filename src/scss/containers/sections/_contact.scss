@@ -1,7 +1,7 @@
 .contact {
   text-align: center;
   padding: 70px 30px;
-  border-radius: 24px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--line);
   background: var(--surface);
   position: relative;
@@ -49,7 +49,7 @@
   gap: 6px 12px;
   margin-top: 22px;
   color: var(--muted);
-  font-size: 15px;
+  font-size: var(--text-md);
 }
 
 .copy-email-address {
@@ -68,7 +68,7 @@
   border-radius: 999px;
   background: transparent;
   color: var(--gold);
-  font: 600 14px var(--font-body);
+  font: 600 var(--text-sm) var(--font-body);
   cursor: pointer;
   transition:
     border-color 0.2s,

@@ -29,7 +29,10 @@ const Work = () => {
             <LazyImage src={featuredProject.image} alt={featuredProject.imageAlt} />
           </div>
           <div>
-            <span className="eyebrow">{featuredProject.eyebrow}</span>
+            {/* the date range never breaks across lines */}
+            <span className="eyebrow">
+              {featuredProject.eyebrow.replace(' – ', '\u00a0–\u00a0')}
+            </span>
             <h3>{featuredProject.title}</h3>
             <div className="meta">{featuredProject.meta}</div>
             <ul>

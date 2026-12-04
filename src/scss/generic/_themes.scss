@@ -1,8 +1,20 @@
 :root {
   --font-display: 'Cinzel', Georgia, serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --radius: 16px;
   --max-width: 1160px;
+
+  //type scale; headings and stats use larger display sizes
+  --text-2xs: 12px;
+  --text-xs: 13px;
+  --text-sm: 14px;
+  --text-md: 16px;
+  --text-lg: 18px;
+  --text-xl: 20px;
+
+  --radius-xs: 6px;
+  --radius-sm: 12px;
+  --radius: 16px;
+  --radius-lg: 24px;
 }
 
 //dark theme (default): black and gold

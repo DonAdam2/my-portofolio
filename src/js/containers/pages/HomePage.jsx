@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
 //constants
 import { scrollToSection } from '@/js/constants/helpers';
+//custom hooks
+import usePauseOffscreenAnimations from '@/js/customHooks/UsePauseOffscreenAnimations';
 //components
 import Header from '@/js/containers/Header';
 import Footer from '@/js/components/Footer';
@@ -18,6 +20,8 @@ import Contact from '@/js/containers/sections/Contact';
 // sectionId lets the old page urls (/about, /skills, /projects) open on their section,
 // a shared #section link scrolls to its section once the page has rendered
 const HomePage = ({ sectionId }) => {
+  usePauseOffscreenAnimations('.hero-art img, .journey-art, .contact-art');
+
   useEffect(() => {
     const hashId = decodeURIComponent(window.location.hash.slice(1));
 

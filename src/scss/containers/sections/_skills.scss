@@ -22,7 +22,7 @@
   background: var(--surface);
 
   h3 {
-    font-size: 16px;
+    font-size: var(--text-md);
     display: flex;
     align-items: center;
     gap: 10px;

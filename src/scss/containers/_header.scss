@@ -31,7 +31,7 @@
   align-items: center;
   gap: 10px;
   text-decoration: none;
-  font: 700 18px/1 var(--font-display);
+  font: 700 var(--text-lg)/1 var(--font-display);
   color: var(--gold);
 }
 
@@ -42,7 +42,7 @@
   border: 1.5px solid var(--gold);
   display: grid;
   place-items: center;
-  font-size: 14px;
+  font-size: var(--text-sm);
 }
 
 .nav-links {
@@ -52,7 +52,7 @@
 
   a {
     text-decoration: none;
-    font-size: 14px;
+    font-size: var(--text-sm);
     font-weight: 500;
     color: var(--muted);
     padding: 8px 12px;
