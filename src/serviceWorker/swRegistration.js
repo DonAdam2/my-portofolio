@@ -19,7 +19,13 @@ export default async function registerServiceWorker() {
   if (process.env.NODE_ENV === 'production' && 'serviceWorker' in navigator) {
     const wb = new Workbox('serviceWorker.js');
 
-    wb.addEventListener('controlling', () => cacheLoadedAssets(wb));
+    // a new deploy waits until every tab closes, so activate it at once and reload into it,
+    // otherwise returning visitors keep seeing the old cached site
+    wb.addEventListener('waiting', () => wb.messageSkipWaiting());
+    wb.addEventListener('controlling', ({ isUpdate }) => {
+      if (isUpdate) window.location.reload();
+      else cacheLoadedAssets(wb);
+    });
 
     await wb.register();
 
