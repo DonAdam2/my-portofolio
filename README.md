@@ -4,10 +4,10 @@
 - Hosted on netlify.
 
 ### It has the following
-- My social network links (LinkedIn, GitHub, CodePen and react native app)
-- About me
-- My Skills list
-- My projects list
+- A single scrolling page: AI journey, work, writing & open source, experience, skills, education, about me and contact
+- Dark and light themes
+- My social network links (LinkedIn, GitHub, CodePen, Stack Overflow and react native app)
+- Downloadable CV
 
 ### Stack
 - [React](https://reactjs.org/)

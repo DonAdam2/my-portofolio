@@ -1,26 +1,47 @@
+import { useEffect } from 'react';
+//constants
+import { scrollToSection } from '@/js/constants/helpers';
 //components
-import Typewriter from '../../components/Typewriter';
+import Header from '@/js/containers/Header';
+import Footer from '@/js/components/Footer';
+import Hero from '@/js/containers/sections/Hero';
+import Stats from '@/js/containers/sections/Stats';
+import AiJourney from '@/js/containers/sections/AiJourney';
+import Work from '@/js/containers/sections/Work';
+import Writing from '@/js/containers/sections/Writing';
+import Experience from '@/js/containers/sections/Experience';
+import Skills from '@/js/containers/sections/Skills';
+import Education from '@/js/containers/sections/Education';
+import About from '@/js/containers/sections/About';
+import Contact from '@/js/containers/sections/Contact';
 
-const HomePage = () => {
+// sectionId lets the old page urls (/about, /skills, /projects) open on their section,
+// a shared #section link scrolls to its section once the page has rendered
+const HomePage = ({ sectionId }) => {
+  useEffect(() => {
+    const hashId = decodeURIComponent(window.location.hash.slice(1));
+
+    if (sectionId) scrollToSection(sectionId, false);
+    else if (hashId) scrollToSection(hashId);
+  }, [sectionId]);
+
   return (
-    <div className="home page-wrapper">
-      <div className="inner-content">
-        <p className="title">Hi, my name is Adam!</p>
-        <p className="subtitle">
-          <Typewriter
-            sentences={[
-              'I am a software engineer.',
-              'I am creative.',
-              'I love software development.',
-              'I am your next software guy.',
-            ]}
-            typingSpeed={100}
-            isInfinite={true}
-            color="var(--theme-text)"
-          />
-        </p>
-      </div>
-    </div>
+    <>
+      <Header />
+      <main>
+        <Hero />
+        <Stats />
+        <AiJourney />
+        <Work />
+        <Writing />
+        <Experience />
+        <Skills />
+        <Education />
+        <About />
+        <Contact />
+      </main>
+      <Footer />
+    </>
   );
 };
 

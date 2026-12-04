@@ -1,49 +1,30 @@
-@use '../../generic/variables' as vars;
-
 .not-found {
-  background-image: url('~@/public/assets/images/mandala/notFound/darkNotFoundMobile.svg');
-  background-size: cover;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 40px 24px;
+  text-align: center;
 
-  @media (min-width: vars.$mobile-large) {
-    background-size: contain;
+  h1 {
+    font-size: clamp(32px, 5vw, 52px);
   }
 
-  @media (min-width: vars.$laptop) {
-    background-image: url('~@/public/assets/images/mandala/notFound/darkNotFoundDesktop.svg');
+  p {
+    color: var(--muted);
+    max-width: 460px;
+    margin: 0 0 12px;
   }
+}
 
-  :root[data-theme='light'] & {
-    background-image: url('~@/public/assets/images/mandala/notFound/lightNotFoundMobile.svg');
+.not-found-art {
+  width: min(60vw, 260px);
+  margin-bottom: 10px;
 
-    @media (min-width: vars.$laptop) {
-      background-image: url('~@/public/assets/images/mandala/notFound/lightNotFoundDesktop.svg');
-    }
-  }
-
-  .inner-content {
-    text-transform: capitalize;
-
-    .title {
-      font-size: 35px;
-      margin: 0;
-
-      @media (min-width: vars.$mobile-large) {
-        font-size: 50px;
-      }
-    }
-
-    .subtitle {
-      font-size: 25px;
-      text-decoration: none;
-      color: vars.$theme-accent;
-
-      &:hover {
-        text-decoration: underline;
-      }
-
-      @media (min-width: vars.$mobile-large) {
-        font-size: 30px;
-      }
-    }
+  img {
+    width: 100%;
+    animation: spin 140s linear infinite;
   }
 }

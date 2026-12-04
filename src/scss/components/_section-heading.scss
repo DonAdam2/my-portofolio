@@ -1,0 +1,46 @@
+@use '../generic/variables' as vars;
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 40px;
+
+  h2 {
+    font-size: clamp(30px, 3.6vw, 44px);
+    line-height: 1.1;
+    margin-top: 12px;
+  }
+
+  p {
+    max-width: 460px;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  @media (max-width: vars.$tablet) {
+    flex-direction: column;
+    align-items: start;
+  }
+}
+
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--gold);
+  margin-top: 14px;
+
+  &::before,
+  &::after {
+    content: '';
+    height: 1px;
+    width: 48px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+  }
+
+  &::after {
+    transform: scaleX(-1);
+  }
+}

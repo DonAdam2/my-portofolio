@@ -1,0 +1,52 @@
+@use '../../generic/variables' as vars;
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+
+  @media (max-width: vars.$tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.stat {
+  padding: 26px 24px;
+  border-right: 1px solid var(--line);
+
+  &:last-child {
+    border-right: 0;
+  }
+
+  b {
+    display: block;
+    font: 700 34px/1.1 var(--font-display);
+    color: var(--gold);
+  }
+
+  span {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  @media (max-width: vars.$tablet) {
+    &:nth-child(2) {
+      border-right: 0;
+    }
+
+    &:nth-child(-n + 2) {
+      border-bottom: 1px solid var(--line);
+    }
+  }
+
+  @media (max-width: vars.$mobile) {
+    padding: 20px 18px;
+
+    b {
+      font-size: 28px;
+    }
+  }
+}

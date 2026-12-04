@@ -1,0 +1,192 @@
+@use '../generic/variables' as vars;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(14px);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s;
+
+  &.scrolled {
+    border-bottom-color: var(--line);
+  }
+}
+
+//keeps the sticky header attached to the page while the wrapper detects clicks outside the menu
+.header-wrapper {
+  display: contents;
+}
+
+.header-bar {
+  height: vars.$header-height;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font: 700 18px/1 var(--font-display);
+  color: var(--gold);
+}
+
+.logo-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+
+  a {
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    padding: 8px 12px;
+    border-radius: 999px;
+    transition:
+      color 0.2s,
+      background 0.2s;
+
+    &:hover,
+    &.active {
+      color: var(--ink);
+      background: var(--chip);
+    }
+  }
+}
+
+.menu-button,
+.mobile-nav {
+  display: none;
+}
+
+//three lines that turn into a cross when the menu opens
+.menu-icon {
+  position: relative;
+  width: 18px;
+  height: 14px;
+
+  span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition:
+      transform 0.3s cubic-bezier(0.65, 0, 0.35, 1),
+      opacity 0.2s ease,
+      top 0.3s cubic-bezier(0.65, 0, 0.35, 1);
+
+    &:nth-child(1) {
+      top: 0;
+    }
+
+    &:nth-child(2) {
+      top: 6px;
+    }
+
+    &:nth-child(3) {
+      top: 12px;
+    }
+  }
+
+  &.open span {
+    &:nth-child(1) {
+      top: 6px;
+      transform: rotate(45deg);
+    }
+
+    &:nth-child(2) {
+      opacity: 0;
+    }
+
+    &:nth-child(3) {
+      top: 6px;
+      transform: rotate(-45deg);
+    }
+  }
+}
+
+@media (max-width: vars.$tablet) {
+  .nav-links {
+    display: none;
+  }
+
+  .header-bar > .tooltip {
+    margin-left: auto;
+  }
+
+  .menu-button {
+    display: grid;
+
+    &:hover {
+      transform: none;
+    }
+  }
+
+  //the panel slides down and fades in, then its links follow one after another
+  .mobile-nav {
+    position: fixed;
+    inset: vars.$header-height 0 auto 0;
+    z-index: 49;
+    display: grid;
+    gap: 4px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    padding: 10px 24px 22px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-12px);
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s cubic-bezier(0.65, 0, 0.35, 1),
+      visibility 0s linear 0.3s;
+
+    a {
+      text-decoration: none;
+      padding: 12px 6px;
+      border-bottom: 1px solid var(--line);
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(-6px);
+      transition:
+        opacity 0.25s ease,
+        transform 0.25s ease;
+
+      &.active {
+        color: var(--gold);
+      }
+    }
+
+    &.open {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      transition:
+        opacity 0.3s ease,
+        transform 0.3s cubic-bezier(0.65, 0, 0.35, 1),
+        visibility 0s;
+
+      a {
+        opacity: 1;
+        transform: none;
+        transition-delay: calc(0.08s + var(--index) * 0.04s);
+      }
+    }
+  }
+}

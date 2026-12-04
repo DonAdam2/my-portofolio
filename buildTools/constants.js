@@ -15,12 +15,13 @@ module.exports = {
     //displayed in search engines at the top of URL
     siteName: 'Adam Morsi',
     title: 'Adam Morsi Portfolio',
-    description: `Hello, I'm adam, I'm a versatile Software Engineer with ${dayjs().diff(
+    description: `Adam Morsi is a Lead Frontend Engineer with ${dayjs().diff(
       dayjs('2017-06-01'),
       'year'
-    )}+ years of experience designing, developing, and managing complex sites, internal frameworks.`,
+    )}+ years building React and Next.js products, shipping LLM features at Signit, and studying for an MSc in Artificial Intelligence at the University of Bath.`,
     url: 'https://adam-morsi.com',
-    keywords: 'Adam Morsi, portfolio, software developer, frontend developer',
+    keywords:
+      'Adam Morsi, portfolio, lead frontend engineer, AI engineer, React, Next.js, software developer',
     twitterCardType: 'summary_large_image', //summary - summary_large_image - app
   },
 };

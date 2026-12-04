@@ -1,0 +1,20 @@
+//constants
+import { scrollToSection } from '@/js/constants/helpers';
+
+const SectionLink = ({ sectionId, onClick, children, ...rest }) => {
+  const handleClick = (e) => {
+    e.preventDefault();
+    onClick?.(e);
+    window.history.replaceState(null, '', `#${sectionId}`);
+    // wait a frame, so a menu that just closed no longer locks the page scroll
+    requestAnimationFrame(() => scrollToSection(sectionId));
+  };
+
+  return (
+    <a href={`#${sectionId}`} onClick={handleClick} {...rest}>
+      {children}
+    </a>
+  );
+};
+
+export default SectionLink;

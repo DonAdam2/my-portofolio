@@ -1,0 +1,67 @@
+import { useState } from 'react';
+//constants
+import { featuredProject, projectFilters, projects } from '@/js/constants/constants';
+//components
+import SectionHeading from '@/js/components/SectionHeading';
+import Reveal from '@/js/components/shared/Reveal';
+import LazyImage from '@/js/components/shared/LazyImage';
+import ProjectCard from '@/js/components/ProjectCard';
+import Chips from '@/js/components/Chips';
+
+const ALL_PROJECTS = 'all';
+
+const Work = () => {
+  const [activeFilter, setActiveFilter] = useState(ALL_PROJECTS);
+
+  return (
+    <section className="block" id="work">
+      <div className="wrap">
+        <SectionHeading
+          eyebrow="Selected work"
+          title="Products I've helped build"
+          description="From legal tech and print-on-demand commerce to warehouse operations, trading and real-time streaming."
+        />
+        <Reveal as="article" className="featured">
+          <div className="shot">
+            <LazyImage src={featuredProject.image} alt={featuredProject.imageAlt} />
+          </div>
+          <div>
+            <span className="eyebrow">{featuredProject.eyebrow}</span>
+            <h3>{featuredProject.title}</h3>
+            <div className="meta">{featuredProject.meta}</div>
+            <ul>
+              {featuredProject.items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <Chips items={featuredProject.chips} />
+          </div>
+        </Reveal>
+        <Reveal className="filters" role="group" aria-label="Filter projects">
+          {projectFilters.map(({ id, label }) => (
+            <button
+              key={id}
+              type="button"
+              className="filter"
+              aria-pressed={activeFilter === id}
+              onClick={() => setActiveFilter(id)}
+            >
+              {label}
+            </button>
+          ))}
+        </Reveal>
+        <div className="grid-work">
+          {projects.map((project) => (
+            <ProjectCard
+              key={project.title}
+              project={project}
+              isHidden={activeFilter !== ALL_PROJECTS && !project.tags.includes(activeFilter)}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Work;

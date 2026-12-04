@@ -1,0 +1,160 @@
+@use '../../generic/variables' as vars;
+
+//the corner flourishes are the top and bottom of one tall mandala file per side
+.experience-frame {
+  position: relative;
+}
+
+.frame-ornament {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 70px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+  opacity: 0.9;
+
+  .corner {
+    width: 70px;
+    height: 70px;
+    background: var(--frame-image) no-repeat;
+    background-size: 70px auto;
+
+    &.top {
+      background-position: top;
+    }
+
+    &.bottom {
+      background-position: bottom;
+    }
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 76px;
+    bottom: 76px;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, var(--gold) 12%, var(--gold) 88%, transparent);
+    opacity: 0.35;
+  }
+
+  &.left {
+    left: -66px;
+    --frame-image: url('~@/public/assets/images/mandala/projects/left.svg');
+
+    &::before {
+      left: 6px;
+    }
+  }
+
+  &.right {
+    right: -66px;
+    --frame-image: url('~@/public/assets/images/mandala/projects/right.svg');
+
+    &::before {
+      right: 6px;
+    }
+  }
+}
+
+@media (max-width: vars.$laptop) {
+  .frame-ornament {
+    display: none;
+  }
+}
+
+:root[data-theme='light'] {
+  .frame-ornament.left {
+    --frame-image: url('~@/public/assets/images/mandala/projects/lightLeft.svg');
+  }
+
+  .frame-ornament.right {
+    --frame-image: url('~@/public/assets/images/mandala/projects/lightRight.svg');
+  }
+}
+
+.timeline {
+  position: relative;
+  margin: 10px 0 10px 20px;
+  border-left: 1.5px solid var(--line);
+}
+
+.job {
+  position: relative;
+  padding: 0 0 34px 34px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: -8px;
+    top: 6px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--gold);
+  }
+
+  &.current::before {
+    background: var(--gold);
+    box-shadow: 0 0 0 6px var(--glow);
+  }
+
+  h3 {
+    font-size: 19px;
+  }
+
+  .where {
+    color: var(--gold);
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  time {
+    font-size: 13.5px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  ul {
+    margin: 12px 0 0;
+    padding-left: 20px;
+    color: var(--muted);
+  }
+
+  li {
+    margin: 5px 0;
+  }
+
+  summary {
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  details[open] .more {
+    transform: rotate(180deg);
+  }
+}
+
+.job-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+}
+
+.more {
+  display: inline-block;
+  transition: transform 0.2s;
+  color: var(--gold);
+  margin-left: 6px;
+  font-size: 12px;
+}

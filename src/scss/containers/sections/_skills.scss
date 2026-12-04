@@ -1,0 +1,42 @@
+@use '../../generic/variables' as vars;
+
+.skills,
+.education {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+
+  @media (max-width: vars.$tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: vars.$mobile) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.skill-group {
+  padding: 24px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+
+  h3 {
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  h3 svg {
+    width: 20px;
+    height: 20px;
+    color: var(--gold);
+  }
+
+  &.highlighted {
+    border-color: color-mix(in srgb, var(--gold) 45%, transparent);
+    background: linear-gradient(160deg, var(--surface), var(--surface-2));
+  }
+}

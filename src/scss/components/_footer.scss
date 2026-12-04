@@ -1,33 +1,15 @@
-@use '../generic/variables' as vars;
-
 .footer {
-  .footer-wrapper {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-around;
-    border-top: 1px dotted vars.$theme-border-muted;
-    padding: 20px 5px 5px 5px;
-
-    .link {
-      &:hover {
-        opacity: 0.8;
-      }
-
-      svg {
-        width: 60px;
-      }
-    }
-  }
-  .copyright {
-    text-align: center;
-    margin: 0 0 3px 0;
-    font-size: 12px;
-    color: vars.$theme-copyright;
-  }
+  padding: 40px 0 50px;
+  color: var(--muted);
+  font-size: 14px;
 }
 
-.tooltip-message {
-  &.no-wrap-text {
-    white-space: nowrap;
-  }
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 26px;
 }

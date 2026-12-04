@@ -1,0 +1,151 @@
+@use '../../generic/variables' as vars;
+
+.journey {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+
+  @media (max-width: vars.$tablet) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.journey-art {
+  position: absolute;
+  right: -180px;
+  top: -60px;
+  width: 560px;
+  opacity: 0.14;
+  pointer-events: none;
+  animation: spin 220s linear infinite reverse;
+}
+
+.track {
+  position: relative;
+  padding: 30px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  overflow: hidden;
+
+  h3 {
+    font: 700 22px/1.2 var(--font-display);
+    margin: 10px 0 8px;
+  }
+
+  > p {
+    color: var(--muted);
+    margin: 0 0 18px;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 12px;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    gap: 10px;
+  }
+
+  li svg {
+    width: 18px;
+    height: 18px;
+    color: var(--gold);
+    margin-top: 4px;
+  }
+}
+
+.track.next,
+.agents {
+  background: linear-gradient(160deg, var(--surface), var(--surface-2));
+  border-color: color-mix(in srgb, var(--gold) 45%, transparent);
+}
+
+.agents {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 18px 22px;
+  align-items: start;
+  padding: 26px 30px;
+  border-radius: var(--radius);
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+
+  h3 {
+    margin: 4px 0 8px;
+    font-size: 19px;
+  }
+
+  p {
+    margin: 0 0 14px;
+    color: var(--muted);
+  }
+
+  @media (max-width: vars.$tablet) {
+    grid-template-columns: 1fr;
+    padding: 24px;
+  }
+}
+
+.agents-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--chip);
+  color: var(--gold);
+  border: 1px solid var(--line);
+
+  svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.milestones {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+
+  @media (max-width: vars.$tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: vars.$mobile) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.milestone {
+  padding: 18px 18px 20px;
+  border-radius: 14px;
+  border: 1px dashed var(--line);
+  background: var(--bg-2);
+
+  time {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  h4 {
+    margin: 6px 0 4px;
+    font-size: 15px;
+  }
+
+  p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+}

@@ -1,51 +1,7 @@
 //screen sizes
-$mobile-small: 400px;
-$mobile-large: 565px;
-$tablet: 768px;
-$laptop: 992px;
-$desktop: 1200px;
+$mobile: 600px;
+$tablet: 960px;
+$laptop: 1100px;
 
-//generic colors
-$black: #000000;
-$white: #ffffff;
-$primary: #007bff;
-$secondary: #6c757d;
-$success: #28a745;
-$danger: #dc3545;
-$warning: #ffc107;
-$info: #17a2b8;
-$dark: #343a40;
-$purple: #8e54e9;
-$bluish-primary: linear-gradient(90deg, #4776e6 0%, $purple 100%);
-$grey-100: #e5e5e5;
-$blue-gray-200: #e2e8f0;
-$blue-gray-500: #64748b;
-
-//theme colors (values per theme live in themes.scss)
-$theme-bg: var(--theme-bg);
-$theme-bg-overlay: var(--theme-bg-overlay);
-$theme-bg-overlay-light: var(--theme-bg-overlay-light);
-$theme-surface: var(--theme-surface);
-$theme-text: var(--theme-text);
-$theme-text-strong: var(--theme-text-strong);
-$theme-accent: var(--theme-accent);
-$theme-text-shadow: var(--theme-text-shadow);
-$theme-border-muted: var(--theme-border-muted);
-$theme-copyright: var(--theme-copyright);
-$theme-gate: var(--theme-gate);
-$theme-loader-bg: var(--theme-loader-bg);
-$theme-modal-backdrop: var(--theme-modal-backdrop);
-$theme-modal-shadow: var(--theme-modal-shadow);
-
-//skills cube
-$cube-width-xss: 150px;
-$cube-width-xs: 200px;
-$cube-width-md: 250px;
-$cube-width-lg: 300px;
-
-//projects
-$book-border-radius: 5px;
-$book-height: 400px;
-$book-width: $book-height * 0.76;
-$desktop-book-height: 650px;
-$desktop-book-width: $desktop-book-height * 0.71;
+//layout
+$header-height: 72px;

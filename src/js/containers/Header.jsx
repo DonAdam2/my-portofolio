@@ -1,0 +1,94 @@
+import { useEffect, useRef, useState } from 'react';
+//constants
+import { navLinks } from '@/js/constants/constants';
+//custom hooks
+import useScrollSpy from '@/js/customHooks/UseScrollSpy';
+import useScrolled from '@/js/customHooks/UseScrolled';
+import useLockScroll from '@/js/customHooks/UseLockScroll';
+import useClickAway from '@/js/customHooks/useClickAway';
+//components
+import ThemeToggle from '@/js/components/ThemeToggle';
+import SectionLink from '@/js/components/SectionLink';
+
+const sectionIds = navLinks.map(({ id }) => id);
+
+const Header = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false),
+    activeId = useScrollSpy(sectionIds),
+    isScrolled = useScrolled(),
+    wrapperRef = useRef(null);
+
+  const closeMenu = () => setIsMenuOpen(false);
+
+  useLockScroll({ immediate: isMenuOpen });
+  useClickAway(wrapperRef, closeMenu);
+
+  useEffect(() => {
+    if (!isMenuOpen) return;
+
+    const closeOnEscape = (e) => e.key === 'Escape' && setIsMenuOpen(false);
+    document.addEventListener('keydown', closeOnEscape);
+
+    return () => document.removeEventListener('keydown', closeOnEscape);
+  }, [isMenuOpen]);
+
+  const renderLinks = () =>
+    navLinks.map(({ id, label }, index) => (
+      <SectionLink
+        key={id}
+        sectionId={id}
+        style={{ '--index': index }}
+        className={activeId === id ? 'active' : ''}
+        aria-current={activeId === id ? 'true' : undefined}
+        onClick={closeMenu}
+      >
+        {label}
+      </SectionLink>
+    ));
+
+  return (
+    <div className="header-wrapper" ref={wrapperRef}>
+      <header className={`header ${isScrolled ? 'scrolled' : ''}`}>
+        <div className="wrap header-bar">
+          <SectionLink
+            sectionId="home"
+            className="logo"
+            aria-label="Adam Morsi, back to top"
+            onClick={closeMenu}
+          >
+            <span className="logo-mark">AM</span>
+            <span>Adam Morsi</span>
+          </SectionLink>
+          <nav className="nav-links" aria-label="Main">
+            {renderLinks()}
+          </nav>
+          <ThemeToggle />
+          <button
+            type="button"
+            className="icon-button menu-button"
+            aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-nav"
+            onClick={() => setIsMenuOpen((prev) => !prev)}
+          >
+            <span className={`menu-icon ${isMenuOpen ? 'open' : ''}`} aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
+          </button>
+        </div>
+      </header>
+      <nav
+        id="mobile-nav"
+        className={`mobile-nav ${isMenuOpen ? 'open' : ''}`}
+        aria-label="Main (mobile)"
+        inert={!isMenuOpen}
+      >
+        {renderLinks()}
+      </nav>
+    </div>
+  );
+};
+
+export default Header;
