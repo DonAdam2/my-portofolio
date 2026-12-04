@@ -1,6 +1,6 @@
 //images
-import darkMandala from '@/public/assets/images/mandala/about/darkAbout.svg';
-import lightMandala from '@/public/assets/images/mandala/about/lightAbout.svg';
+import darkMandala from '@/public/assets/images/mandala/about/darkAbout.webp';
+import lightMandala from '@/public/assets/images/mandala/about/lightAbout.webp';
 //constants
 import { CAREER_START_DATE, languages } from '@/js/constants/constants';
 import { getYears } from '@/js/constants/helpers';

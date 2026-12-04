@@ -8,7 +8,7 @@ const NotFoundPage = lazy(() => import('@/js/containers/pages/NotFoundPage'));
 const App = () => {
   useEffect(() => {
     const preloadImages = () => {
-      const mandalaPaths = require.context('@/public/assets/images/mandala', true, /\.svg$/),
+      const mandalaPaths = require.context('@/public/assets/images/mandala', true, /\.(svg|webp)$/),
         isLightTheme = document.documentElement.dataset.theme === 'light';
       // only preload the mandalas of the active theme (light ones are prefixed with "light"),
       // the service worker caches them at runtime, so the active theme also works offline

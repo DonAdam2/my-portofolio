@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 //images
-import darkMandala from '@/public/assets/images/mandala/notFound/darkNotFoundMobile.svg';
-import lightMandala from '@/public/assets/images/mandala/notFound/lightNotFoundMobile.svg';
+import darkMandala from '@/public/assets/images/mandala/skills/darkSkillsLaptop.svg';
+import lightMandala from '@/public/assets/images/mandala/skills/lightSkillsLaptop.svg';
 //constants
 import { getHomePageUrl } from '@/js/routing/appUrls';
 //components

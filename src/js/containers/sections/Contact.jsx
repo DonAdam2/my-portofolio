@@ -1,6 +1,6 @@
 //images
-import darkMandala from '@/public/assets/images/mandala/home/darkHomeMobile.svg';
-import lightMandala from '@/public/assets/images/mandala/home/lightHomeMobile.svg';
+import darkMandala from '@/public/assets/images/mandala/home/darkHome.webp';
+import lightMandala from '@/public/assets/images/mandala/home/lightHome.webp';
 //constants
 import { CV_URL, EMAIL, LINKEDIN_URL } from '@/js/constants/constants';
 //components

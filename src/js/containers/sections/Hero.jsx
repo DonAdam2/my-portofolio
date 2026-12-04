@@ -1,6 +1,6 @@
 //images
-import darkMandala from '@/public/assets/images/mandala/home/darkHomeMobile.svg';
-import lightMandala from '@/public/assets/images/mandala/home/lightHomeMobile.svg';
+import darkMandala from '@/public/assets/images/mandala/home/darkHome.webp';
+import lightMandala from '@/public/assets/images/mandala/home/lightHome.webp';
 //constants
 import { CAREER_START_DATE, CV_URL } from '@/js/constants/constants';
 import { getYears } from '@/js/constants/helpers';
@@ -64,7 +64,7 @@ const Hero = () => (
         <SocialLinks />
       </Reveal>
       <div className="hero-art" aria-hidden="true">
-        <ThemedImage darkSrc={darkMandala} lightSrc={lightMandala} />
+        <ThemedImage darkSrc={darkMandala} lightSrc={lightMandala} isPriority />
       </div>
     </div>
     <SectionLink sectionId="stats" className="scroll-hint">

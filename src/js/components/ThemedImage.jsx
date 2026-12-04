@@ -1,21 +1,37 @@
-// each mandala has a dark (gold) and a light (sepia) file, css shows the one of the active theme
-const ThemedImage = ({ darkSrc, lightSrc, alt = '', className = '', loading }) => (
-  <>
-    <img
-      className={`art-dark ${className}`}
-      src={darkSrc}
-      alt={alt}
-      loading={loading}
-      aria-hidden={!alt}
-    />
-    <img
-      className={`art-light ${className}`}
-      src={lightSrc}
-      alt={alt}
-      loading={loading}
-      aria-hidden={!alt}
-    />
-  </>
-);
+const getActiveTheme = () =>
+  typeof document !== 'undefined' && document.documentElement.dataset.theme === 'light'
+    ? 'light'
+    : 'dark';
+
+// each mandala has a dark (gold) and a light (sepia) file, css shows the one of the active theme;
+// the hidden one is lazy, so the browser only downloads it once the theme switches
+const ThemedImage = ({ darkSrc, lightSrc, alt = '', className = '', loading, isPriority }) => {
+  const activeTheme = getActiveTheme(),
+    getImageProps = (theme) =>
+      theme === activeTheme
+        ? { loading, fetchPriority: isPriority ? 'high' : undefined }
+        : { loading: 'lazy' };
+
+  return (
+    <>
+      <img
+        className={`art-dark ${className}`}
+        src={darkSrc}
+        alt={alt}
+        aria-hidden={!alt}
+        decoding="async"
+        {...getImageProps('dark')}
+      />
+      <img
+        className={`art-light ${className}`}
+        src={lightSrc}
+        alt={alt}
+        aria-hidden={!alt}
+        decoding="async"
+        {...getImageProps('light')}
+      />
+    </>
+  );
+};
 
 export default ThemedImage;
