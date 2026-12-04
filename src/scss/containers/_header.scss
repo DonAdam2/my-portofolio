@@ -32,7 +32,8 @@
   align-items: center;
   gap: 10px;
   text-decoration: none;
-  font: 700 var(--text-lg)/1 var(--font-display);
+  //a logotype: it stops growing at 150% text size and on small screens, so the name fits beside the controls
+  font: 700 min(var(--text-lg), 27px, 5.5vw) / 1 var(--font-display);
   color: var(--gold);
 }
 
@@ -44,7 +45,7 @@
   border: 1.5px solid var(--gold);
   display: grid;
   place-items: center;
-  font-size: var(--text-sm);
+  font-size: min(var(--text-sm), 21px, 4.375vw);
 }
 
 .nav-links {
