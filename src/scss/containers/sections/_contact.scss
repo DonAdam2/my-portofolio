@@ -1,3 +1,4 @@
+@use '../../generic/variables' as vars;
 @use '../../generic/mixins';
 
 .contact {
@@ -23,6 +24,26 @@
 
   .cta {
     justify-content: center;
+
+    //phones: the main action takes the full row, the two others share the next one
+    @media (max-width: vars.$mobile) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+
+      .btn {
+        justify-content: center;
+        padding-inline: 12px;
+      }
+
+      .btn-primary {
+        grid-column: 1 / -1;
+      }
+
+      //the smallest phones stack all three
+      @media (max-width: vars.$mobile-small) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
   }
 }
 
