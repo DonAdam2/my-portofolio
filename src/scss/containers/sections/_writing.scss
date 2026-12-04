@@ -92,6 +92,8 @@
 
   .chip {
     @include mixins.touch-target;
+
+    color: var(--gold);
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -127,4 +129,10 @@
 
 .post:has(.post-main-link:focus-visible) {
   border-color: var(--gold);
+}
+
+//the title stays selectable above the whole-card link
+.post h3 {
+  position: relative;
+  z-index: 1;
 }

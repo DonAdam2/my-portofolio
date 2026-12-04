@@ -232,9 +232,10 @@ main:focus,
 //terracotta text needs a darker shade on the light theme's tinted hover fills to keep 4.5:1
 :root[data-theme='light'] {
   .btn-ghost:hover,
-  .repos .chip:hover,
+  .repos .chip,
   .copy-email-button:hover,
-  .copy-email-button.copied {
+  .copy-email-button.copied,
+  .copy-email-button.failed {
     color: color-mix(in srgb, var(--gold) 85%, #000);
   }
 }

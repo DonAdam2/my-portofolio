@@ -85,3 +85,10 @@
     grid-template-columns: 1fr;
   }
 }
+
+.filter-count {
+  margin-left: 4px;
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  opacity: 0.75;
+}

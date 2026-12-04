@@ -2,7 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 //components
 import Icon from '@/js/components/Icon';
 
-const CONFIRMATION_DURATION = 2500;
+const CONFIRMATION_DURATION = 2500,
+  FAILURE_DURATION = 6000;
+
+const COPY_SHORTCUT =
+  typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.userAgent) ? '⌘C' : 'Ctrl+C';
 
 const copyText = async (text) => {
   try {
@@ -25,31 +29,45 @@ const copyText = async (text) => {
 
 const CopyEmail = ({ email }) => {
   const [status, setStatus] = useState('idle'),
-    timeoutRef = useRef(null);
+    timeoutRef = useRef(null),
+    addressRef = useRef(null);
 
   useEffect(() => () => clearTimeout(timeoutRef.current), []);
 
   const handleCopy = async () => {
     const isCopied = await copyText(email);
     setStatus(isCopied ? 'copied' : 'failed');
+    if (!isCopied) {
+      // select the address, so a keyboard shortcut copies it
+      window.getSelection()?.selectAllChildren(addressRef.current);
+    }
     clearTimeout(timeoutRef.current);
-    timeoutRef.current = setTimeout(() => setStatus('idle'), CONFIRMATION_DURATION);
+    timeoutRef.current = setTimeout(
+      () => setStatus('idle'),
+      isCopied ? CONFIRMATION_DURATION : FAILURE_DURATION
+    );
   };
 
   return (
     <div className="copy-email">
-      <span className="copy-email-address">{email}</span>
+      <span className="copy-email-address" ref={addressRef}>
+        {email}
+      </span>
       <button
         type="button"
-        className={`copy-email-button ${status === 'copied' ? 'copied' : ''}`}
+        className={`copy-email-button ${status !== 'idle' ? status : ''}`}
         onClick={handleCopy}
       >
         <Icon name={status === 'copied' ? 'check' : 'copy'} />
-        {status === 'copied' ? 'Copied' : 'Copy'}
+        {status === 'copied'
+          ? 'Copied'
+          : status === 'failed'
+            ? `Selected, press ${COPY_SHORTCUT}`
+            : 'Copy'}
       </button>
       <span className="visually-hidden" role="status" aria-live="polite">
         {status === 'copied' && 'Email address copied'}
-        {status === 'failed' && 'Copy failed, select the address to copy it'}
+        {status === 'failed' && `Could not copy. The address is selected, press ${COPY_SHORTCUT}`}
       </span>
     </div>
   );

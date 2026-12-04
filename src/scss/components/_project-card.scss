@@ -7,18 +7,12 @@
   border-radius: var(--radius);
   background: var(--surface);
   overflow: hidden;
-  //not a link, so hover only marks the card instead of lifting it like a button
   transition:
     opacity 0.7s ease,
-    transform 0.7s ease,
-    border-color 0.25s;
+    transform 0.7s ease;
 
   &[hidden] {
     display: none;
-  }
-
-  &:hover {
-    border-color: color-mix(in srgb, var(--gold) 60%, transparent);
   }
 
   //every screenshot sits on the same light stage, whatever its own background

@@ -10,6 +10,11 @@ import Chips from '@/js/components/Chips';
 
 const ALL_PROJECTS = 'all';
 
+const getProjectCount = (filterId) =>
+  filterId === ALL_PROJECTS
+    ? projects.length
+    : projects.filter(({ tags }) => tags.includes(filterId)).length;
+
 const Work = () => {
   const [activeFilter, setActiveFilter] = useState(ALL_PROJECTS),
     visibleTitles = projects
@@ -52,10 +57,13 @@ const Work = () => {
               aria-pressed={activeFilter === id}
               onClick={() => setActiveFilter(id)}
             >
-              {label}
+              {label} <span className="filter-count">{getProjectCount(id)}</span>
             </button>
           ))}
         </Reveal>
+        <p className="visually-hidden" role="status" aria-live="polite">
+          {`Showing ${visibleTitles.length} projects`}
+        </p>
         <div className="grid-work">
           {projects.map((project) => (
             <ProjectCard

@@ -35,7 +35,7 @@ const Contact = () => (
             target="_blank"
             rel="noopener noreferrer"
           >
-            <Icon name="linkedin" /> LinkedIn
+            <Icon name="linkedin" /> LinkedIn <Icon name="external" />
             <span className="visually-hidden"> (opens in new tab)</span>
           </a>
           <a className="btn btn-ghost" href={CV_URL} download>

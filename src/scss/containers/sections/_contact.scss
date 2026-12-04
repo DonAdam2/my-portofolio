@@ -80,7 +80,8 @@
   }
 
   &:hover,
-  &.copied {
+  &.copied,
+  &.failed {
     border-color: var(--gold);
     background: var(--chip);
   }

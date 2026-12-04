@@ -6,7 +6,7 @@ const Footer = () => (
     <div className="wrap">
       <div className="footer-content">
         <span>&copy; {new Date().getFullYear()} Adam Morsi</span>
-        <SocialLinks className="compact" />
+        <SocialLinks isLabelled />
       </div>
     </div>
   </footer>

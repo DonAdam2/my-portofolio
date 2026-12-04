@@ -10,8 +10,7 @@ import useClickAway from '@/js/customHooks/useClickAway';
 import ThemeToggle from '@/js/components/ThemeToggle';
 import SectionLink from '@/js/components/SectionLink';
 
-// education has no menu link: while it is in view, no link is highlighted instead of skills
-const sectionIds = navLinks.flatMap(({ id }) => (id === 'skills' ? [id, 'education'] : [id]));
+const sectionIds = navLinks.map(({ id }) => id);
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false),
