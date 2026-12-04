@@ -59,7 +59,8 @@ svg {
 }
 
 .display {
-  overflow-wrap: break-word;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   font-family: var(--font-display);
   letter-spacing: 0.02em;
 }

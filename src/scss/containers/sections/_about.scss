@@ -2,7 +2,7 @@
 
 .about {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   gap: 50px;
   align-items: center;
 
@@ -28,7 +28,7 @@
   }
 
   @media (max-width: vars.$tablet) {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
