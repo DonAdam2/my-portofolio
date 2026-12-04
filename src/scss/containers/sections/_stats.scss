@@ -23,13 +23,13 @@
   padding: 26px 24px;
   background: var(--surface);
 
-  b {
+  > b {
     display: block;
     font: 700 2.125rem/1.1 var(--font-display);
     color: var(--gold);
   }
 
-  span {
+  > span {
     display: block;
     margin-top: 4px;
     font-size: var(--text-sm);
@@ -44,4 +44,12 @@
       font-size: 1.75rem;
     }
   }
+}
+
+//an abbreviation in a stat label: underlined, with its full name in a tooltip
+.stat-abbreviation {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--gold) 60%, transparent);
+  text-underline-offset: 3px;
+  cursor: help;
 }

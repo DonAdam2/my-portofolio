@@ -64,7 +64,11 @@ export const stats = [
   { value: `${getYears(CAREER_START_DATE)}+`, label: 'years shipping frontend products' },
   { value: '7', label: 'frontend engineers I lead at Signit' },
   { value: '~$30M', label: 'run-rate product I help build' },
-  { value: '4.00', label: 'GPA in my first AI semester' },
+  {
+    value: '4.00',
+    label: 'GPA in my first AI semester at',
+    abbreviation: { short: 'EUC', full: 'European University of Cyprus' },
+  },
 ];
 
 export const journeyTracks = [
