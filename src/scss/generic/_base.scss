@@ -1,8 +1,9 @@
 @use 'variables' as vars;
 
+//no smooth scroll-behavior: the menu links animate their own jump, and keyboard focus
+//far down the page has to land at once
 html {
   interpolate-size: allow-keywords;
-  scroll-behavior: smooth;
   scroll-padding-top: vars.$header-height + 12px;
 }
 
@@ -275,10 +276,6 @@ main:focus,
   *::after {
     animation: none !important;
     transition: none !important;
-  }
-
-  html {
-    scroll-behavior: auto;
   }
 
   .reveal {
