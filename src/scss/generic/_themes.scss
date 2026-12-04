@@ -54,7 +54,7 @@
   --gold-2: #c0713f;
   --gold-ink: #fff8f0;
   //darker gold for text and fills where the light theme's gold lacks contrast
-  --gold-strong: color-mix(in srgb, #a4552e 86%, #000);
+  --gold-strong: color-mix(in srgb, var(--gold) 86%, #000);
   --accent-hover: var(--gold-strong);
   --accent-on-tint: var(--gold-strong);
   --glow: rgba(164, 85, 46, 0.12);
