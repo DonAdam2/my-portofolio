@@ -12,6 +12,7 @@
 }
 
 .post {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -105,4 +106,24 @@
     width: 13px;
     height: 13px;
   }
+}
+
+//the first link (the article) covers the whole card, the other links stay clickable above it
+.post-links a.post-main-link {
+  position: static;
+}
+
+.post-main-link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.post-links a:not(.post-main-link) {
+  z-index: 1;
+}
+
+.post:has(.post-main-link:focus-visible) {
+  border-color: var(--gold);
 }

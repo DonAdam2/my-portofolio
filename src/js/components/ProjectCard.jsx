@@ -6,8 +6,9 @@ import Chips from '@/js/components/Chips';
 const ProjectCard = ({
   project: { company, title, description, image, imageAlt, isLogo, chips },
   isHidden,
+  isRowEnd,
 }) => (
-  <Reveal as="article" className="card" hidden={isHidden}>
+  <Reveal as="article" className={`card ${isRowEnd ? 'row-end' : ''}`} hidden={isHidden}>
     <div className={`shot ${isLogo ? 'shot-logo' : ''}`}>
       <LazyImage src={image} alt={imageAlt} />
     </div>

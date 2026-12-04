@@ -1,3 +1,5 @@
+@use '../generic/variables' as vars;
+
 .card {
   display: flex;
   flex-direction: column;
@@ -5,47 +7,42 @@
   border-radius: var(--radius);
   background: var(--surface);
   overflow: hidden;
+  //not a link, so hover only marks the card instead of lifting it like a button
   transition:
     opacity 0.7s ease,
-    transform 0.25s,
-    border-color 0.25s,
-    box-shadow 0.25s;
+    transform 0.7s ease,
+    border-color 0.25s;
 
   &[hidden] {
     display: none;
   }
 
   &:hover {
-    transform: translateY(-4px);
-    border-color: var(--gold);
-    box-shadow: 0 18px 50px var(--glow);
+    border-color: color-mix(in srgb, var(--gold) 60%, transparent);
   }
 
+  //every screenshot sits on the same light stage, whatever its own background
   .shot {
-    border: 0;
-    border-radius: 0;
     border-bottom: 1px solid var(--line);
-    padding: 14px;
+    padding: 16px;
     aspect-ratio: 16 / 10;
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
+    background: var(--logo-shot-bg);
 
     img {
       max-height: 100%;
       min-height: 0;
       object-fit: contain;
+      border-radius: 6px;
     }
   }
 
-  .shot-logo {
-    background: var(--logo-shot-bg, #f8f8f9);
-
-    img {
-      width: 100%;
-      padding: 0 14px;
-    }
+  .shot-logo img {
+    width: 100%;
+    padding: 0 14px;
   }
 
   .body {
@@ -73,5 +70,59 @@
     color: var(--muted);
     font-size: 14.5px;
     flex: 1;
+  }
+
+  //a last card alone on its row spans it, image beside the text
+  &.row-end {
+    @media (min-width: #{vars.$tablet + 1}) {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+
+      .shot {
+        border-bottom: 0;
+        border-right: 1px solid var(--line);
+      }
+
+      .body {
+        justify-content: center;
+      }
+    }
+  }
+
+  //phones: thumbnail beside the text, so the long list of projects takes less scrolling
+  @media (max-width: vars.$mobile) {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+
+    .shot {
+      align-self: start;
+      aspect-ratio: 1;
+      padding: 8px;
+      margin: 16px 0 16px 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .shot-logo img {
+      padding: 0;
+    }
+
+    .body {
+      padding: 16px;
+      gap: 8px;
+    }
+
+    h3 {
+      font-size: 16px;
+    }
+
+    p {
+      font-size: 14px;
+    }
+
+    .chips {
+      gap: 6px;
+    }
   }
 }

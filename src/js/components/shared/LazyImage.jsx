@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-//images
-import spinner from '@/public/assets/images/spinner.gif';
+
+// an empty placeholder lets the container's background show until the image loads
+const TRANSPARENT_PIXEL =
+  'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 
 const LazyImage = ({ src, alt, className, loaderIcon, width, height }) => {
-  const [imgSrc, setImgSrc] = useState(loaderIcon ? loaderIcon : spinner),
+  const [imgSrc, setImgSrc] = useState(loaderIcon ? loaderIcon : TRANSPARENT_PIXEL),
     imageRef = useRef(null);
 
   const loadImage = useCallback(
@@ -19,16 +21,20 @@ const LazyImage = ({ src, alt, className, loaderIcon, width, height }) => {
           });
         },
         {
-          threshold: 0.5,
+          // start loading before the image scrolls in, so fast scrolling doesn't show empty boxes
+          rootMargin: '400px 0px',
+          threshold: 0,
         }
       );
       observer.observe(element);
+      return observer;
     },
     [src]
   );
 
   useEffect(() => {
-    loadImage(imageRef.current);
+    const observer = loadImage(imageRef.current);
+    return () => observer.disconnect();
   }, [loadImage]);
 
   return (
@@ -40,7 +46,7 @@ const LazyImage = ({ src, alt, className, loaderIcon, width, height }) => {
       className={className}
       src={imgSrc}
       alt={alt}
-      loading="lazy"
+      decoding="async"
       {...(width ? { width } : {})}
       {...(height ? { height } : {})}
     />

@@ -11,7 +11,10 @@ import Chips from '@/js/components/Chips';
 const ALL_PROJECTS = 'all';
 
 const Work = () => {
-  const [activeFilter, setActiveFilter] = useState(ALL_PROJECTS);
+  const [activeFilter, setActiveFilter] = useState(ALL_PROJECTS),
+    visibleTitles = projects
+      .filter(({ tags }) => activeFilter === ALL_PROJECTS || tags.includes(activeFilter))
+      .map(({ title }) => title);
 
   return (
     <section className="block" id="work">
@@ -55,7 +58,8 @@ const Work = () => {
             <ProjectCard
               key={project.title}
               project={project}
-              isHidden={activeFilter !== ALL_PROJECTS && !project.tags.includes(activeFilter)}
+              isHidden={!visibleTitles.includes(project.title)}
+              isRowEnd={visibleTitles.length % 3 === 1 && project.title === visibleTitles.at(-1)}
             />
           ))}
         </div>
