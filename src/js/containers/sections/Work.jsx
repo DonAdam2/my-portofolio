@@ -15,11 +15,6 @@ const ALL_PROJECTS = 'all',
   // rendered width of the featured screenshot: the card's width below desktop, its image column above
   FEATURED_IMAGE_SIZES = '(max-width: 960px) calc(100vw - 108px), 500px';
 
-// the date range ends the featured label and never breaks across lines
-const featuredLabelSeparatorIndex = featuredProject.eyebrow.lastIndexOf('· ') + 2,
-  featuredLabel = featuredProject.eyebrow.slice(0, featuredLabelSeparatorIndex),
-  featuredDates = featuredProject.eyebrow.slice(featuredLabelSeparatorIndex);
-
 const getProjectCount = (filterId) =>
   filterId === ALL_PROJECTS
     ? projects.length
@@ -82,10 +77,7 @@ const Work = () => {
             />
           </div>
           <div>
-            <span className="eyebrow">
-              {featuredLabel}
-              <span className="no-wrap-text">{featuredDates}</span>
-            </span>
+            <span className="eyebrow">{featuredProject.eyebrow}</span>
             <h3>{featuredProject.title}</h3>
             <div className="meta">{featuredProject.meta}</div>
             <ul>

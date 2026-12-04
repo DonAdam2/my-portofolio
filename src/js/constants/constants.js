@@ -133,7 +133,7 @@ export const milestones = [
 ];
 
 export const featuredProject = {
-  eyebrow: 'Featured · Legal tech · 2022 – today',
+  eyebrow: 'Featured · Legal tech',
   title: 'Signit',
   meta: 'E-signature and contract platform used across Saudi Arabia · Lead Frontend Engineer',
   image: signItImage,
@@ -167,7 +167,7 @@ export const projectFilters = [
 
 export const projects = [
   {
-    company: 'Tamm · 2025–2026',
+    company: 'Tamm',
     title: 'Tamm seller platform & site builder',
     description:
       'Print-on-demand platform in Saudi Arabia. Built the no-code storefront builder (publishing, footer, mobile drawer, localisation), the seller dashboard and checkout integrations (Tamara, Apple Pay, TikTok pixel).',
@@ -178,7 +178,7 @@ export const projects = [
     chips: ['React', 'TypeScript', 'TanStack Query', 'Tailwind', 'Monorepo'],
   },
   {
-    company: 'Tamm · 2025–2026',
+    company: 'Tamm',
     title: 'Tamm warehouse apps',
     description:
       'Built warehouse operations apps from scratch: WMS, picking and packing, with bulk-order, tote and multi-item flows, locations, materials and workstations, packaged as desktop apps.',
@@ -189,7 +189,7 @@ export const projects = [
     chips: ['React', 'Ant Design', 'Tauri', 'Vite'],
   },
   {
-    company: 'Kafeel · 2023–2025',
+    company: 'Kafeel',
     title: 'Kafeel',
     description:
       'Recruitment platform in Riyadh connecting employers with skilled workers already in Saudi Arabia. Built the website for admins and workers and the admin dashboard, localised into Arabic, English, Hindi, Bengali, Persian and more.',
@@ -201,7 +201,7 @@ export const projects = [
     chips: ['React', 'Vite', 'TanStack Query', 'Tailwind', 'i18n · RTL'],
   },
   {
-    company: 'Floward · 2021',
+    company: 'Floward',
     title: 'Floward Premium',
     description:
       'Next.js e-commerce for VIP customers in Arabic and English, with social login and Apple Pay.',
@@ -212,7 +212,7 @@ export const projects = [
     chips: ['Next.js', 'Redux', 'Apple Pay'],
   },
   {
-    company: 'Floward · 2021',
+    company: 'Floward',
     title: 'Floward SSO',
     description: 'Single sign-on app for secure customer authentication across Floward services.',
     image: flowardSSOImage,
@@ -222,7 +222,7 @@ export const projects = [
     chips: ['React', 'Webpack', 'Auth'],
   },
   {
-    company: 'Floward · 2021',
+    company: 'Floward',
     title: 'Share Feelings',
     description:
       'Send personalised gifts with videos, messages or links, on a custom multilingual router.',
@@ -233,7 +233,7 @@ export const projects = [
     chips: ['React', 'i18n'],
   },
   {
-    company: 'Floward · 2021',
+    company: 'Floward',
     title: 'Floward Hub',
     description:
       'Internal operations dashboard: auth, payments, orders, products, drivers and live notifications.',
@@ -255,7 +255,7 @@ export const projects = [
     chips: ['React', 'Socket.IO', 'Team lead'],
   },
   {
-    company: 'MindGeek · 2019–2021',
+    company: 'MindGeek',
     title: 'Triniti',
     description:
       'Role-based admin for agents, subscriptions, refunds, email templates and products, with IndexedDB.',
@@ -266,7 +266,7 @@ export const projects = [
     chips: ['React', 'Redux', 'IndexedDB'],
   },
   {
-    company: 'Primus Global · 2017–2019',
+    company: 'Primus Global',
     title: 'FXPRIMUS',
     description:
       'Trading website across 4 domains and 13 languages, with live market data over web sockets.',
