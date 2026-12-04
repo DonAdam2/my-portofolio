@@ -8,7 +8,7 @@
   align-items: center;
 
   h2 {
-    font-size: mixins.fluid-size(1.875rem, 3.6vw, 2.75rem);
+    font-size: mixins.fluid-size(1.875rem, 3.6vw, 2.75rem, mixins.word-fit('100vw - 36px'));
     line-height: 1.12;
     margin: 12px 0 18px;
   }

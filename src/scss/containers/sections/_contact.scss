@@ -10,7 +10,7 @@
   overflow: hidden;
 
   h2 {
-    font-size: mixins.fluid-size(1.875rem, 4vw, 3rem);
+    font-size: mixins.fluid-size(1.875rem, 4vw, 3rem, mixins.word-fit('100vw - 98px'));
     line-height: 1.12;
     margin: 12px 0 14px;
   }

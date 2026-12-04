@@ -1,4 +1,5 @@
 @use 'sass:math';
+@use 'sass:string';
 
 //grows a control's tap area to 44px high without changing how it looks
 @mixin touch-target {
@@ -15,10 +16,18 @@
 
 //a display size that follows the screen width, and still doubles with the visitor's text size:
 //the rem term is zero at the default 16px, so it only adds size once text is enlarged
-@function fluid-size($min, $viewport-size, $max) {
-  @return clamp(
-    #{$min},
-    calc(#{$viewport-size} + (1rem - 16px) * #{math.div($max, 1rem)}),
-    #{$max}
-  );
+@function fluid-size($min, $viewport-size, $max, $word-fit: null) {
+  $size: clamp(#{$min}, calc(#{$viewport-size} + (1rem - 16px) * #{math.div($max, 1rem)}), #{$max});
+
+  @if $word-fit {
+    @return min(#{$size}, #{$word-fit});
+  }
+
+  @return $size;
+}
+
+//the largest size at which a heading's longest word (about 6.8em wide in Cinzel caps) still fits
+//its column, so enlarged text on a phone wraps between words; it never binds at the default size
+@function word-fit($column-width, $longest-word: 6.8) {
+  @return calc((#{string.unquote($column-width)}) / #{$longest-word});
 }
