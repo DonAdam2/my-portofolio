@@ -5,6 +5,13 @@ import SectionHeading from '@/js/components/SectionHeading';
 import Reveal from '@/js/components/shared/Reveal';
 import Icon from '@/js/components/Icon';
 
+// the chevron stays on the line of the title's last word, never alone on a line of its own
+const getTitleParts = (title) => {
+  const lastSpaceIndex = title.lastIndexOf(' ') + 1;
+
+  return { titleStart: title.slice(0, lastSpaceIndex), lastWord: title.slice(lastSpaceIndex) };
+};
+
 const Experience = () => (
   <section className="block" id="experience">
     <div className="wrap experience-frame">
@@ -26,14 +33,17 @@ const Experience = () => (
               <summary className="job-head">
                 <div>
                   <h3>
-                    {title}{' '}
-                    <span className="more-wrap" aria-hidden="true">
-                      <span className="more">
-                        <Icon name="chevron" />
-                      </span>
-                      <span className="more-hint">
-                        <span className="when-closed">Show details</span>
-                        <span className="when-open">Hide details</span>
+                    {getTitleParts(title).titleStart}
+                    <span className="no-wrap-text">
+                      {getTitleParts(title).lastWord}{' '}
+                      <span className="more-wrap" aria-hidden="true">
+                        <span className="more">
+                          <Icon name="chevron" />
+                        </span>
+                        <span className="more-hint">
+                          <span className="when-closed">Show details</span>
+                          <span className="when-open">Hide details</span>
+                        </span>
                       </span>
                     </span>
                   </h3>

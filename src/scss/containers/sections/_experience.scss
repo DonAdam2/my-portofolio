@@ -167,11 +167,6 @@
       border-color: var(--gold);
       background: var(--chip);
     }
-
-    .more-hint {
-      opacity: 1;
-      transform: translateY(-50%);
-    }
   }
 
   summary:focus-visible {
@@ -219,22 +214,18 @@
   }
 }
 
-//takes no space until it shows, so long titles don't wrap around an invisible hint
+//every role says whether it opens or closes; phones keep only the chevron, so titles stay on one line
 .more-hint {
-  position: absolute;
-  left: calc(100% + 10px);
-  top: 50%;
+  margin-left: 8px;
   white-space: nowrap;
   font: 500 var(--text-xs) var(--font-body);
   color: var(--muted);
-  opacity: 0;
-  transform: translate(-4px, -50%);
-  transition:
-    opacity 0.2s,
-    transform 0.2s;
-  pointer-events: none;
 
   .when-open {
+    display: none;
+  }
+
+  @media (max-width: vars.$mobile) {
     display: none;
   }
 }
@@ -245,31 +236,6 @@ details[open] .more-hint {
   }
 
   .when-open {
-    display: inline;
-  }
-}
-
-//the first collapsed role always says it opens (on every screen), so the titles below stay on one line
-.job.current + .job {
-  .more-hint {
-    position: static;
-    margin-left: 8px;
-    opacity: 1;
-    transform: none;
-  }
-
-  .more-wrap {
-    white-space: nowrap;
-  }
-}
-
-//touch screens have no hover, so only that first hint shows
-@media (hover: none) {
-  .more-hint {
-    display: none;
-  }
-
-  .job.current + .job .more-hint {
     display: inline;
   }
 }
