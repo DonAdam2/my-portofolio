@@ -161,7 +161,7 @@
 
     //small enough for the name, role and both buttons to fit on a phone's first screen
     @media (max-width: vars.$mobile) {
-      width: min(56vw, 280px);
+      width: min(40vw, 200px, 22vh);
     }
   }
 
