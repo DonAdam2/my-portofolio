@@ -22,7 +22,10 @@
     padding: 14px;
     border: 1px solid var(--line);
 
+    //the screenshot loads lazily, so its space is kept before it arrives
     img {
+      width: 100%;
+      aspect-ratio: 1100 / 653;
       border-radius: var(--radius-xs);
     }
   }

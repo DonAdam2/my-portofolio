@@ -38,8 +38,10 @@
   margin: 0 auto;
   width: 100%;
 
+  //the portrait loads lazily, so its space is kept before it arrives
   img {
     width: 100%;
     height: auto;
+    aspect-ratio: 851 / 900;
   }
 }
