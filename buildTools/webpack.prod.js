@@ -14,6 +14,7 @@ const { merge } = require('webpack-merge'),
   //constants
   { cssSubDirectory, metaInfo } = require('./constants'),
   { publicDirPath, srcPath } = require('./paths'),
+  themeColors = require('../src/js/constants/themeColors.json'),
   //helpers
   { getDirectoryDirectories, getDirectoryFiles } = require('./helpers');
 
@@ -115,7 +116,7 @@ module.exports = async (env, options) => {
       }),
       new WebpackPwaManifest({
         filename: 'manifest.webmanifest',
-        background_color: '#15181c',
+        background_color: themeColors.dark,
         display: 'standalone',
         scope: '/',
         start_url: '/',

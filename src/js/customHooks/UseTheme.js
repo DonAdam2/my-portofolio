@@ -1,4 +1,6 @@
 import { useCallback, useState } from 'react';
+//constants
+import themeColors from '@/js/constants/themeColors.json';
 
 export const THEME_STORAGE_KEY = 'theme';
 
@@ -17,7 +19,7 @@ const useTheme = () => {
     document.documentElement.dataset.theme = nextTheme;
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', nextTheme === 'light' ? '#f4ece2' : '#15181c');
+      ?.setAttribute('content', themeColors[nextTheme]);
     try {
       localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
     } catch {

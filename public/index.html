@@ -14,7 +14,9 @@
         }
         var themeColor = document.createElement('meta');
         themeColor.name = 'theme-color';
-        themeColor.content = isLight ? '#f4ece2' : '#15181c';
+        themeColor.content = isLight
+          ? '<%= htmlWebpackPlugin.options.themeColors.light %>'
+          : '<%= htmlWebpackPlugin.options.themeColors.dark %>';
         document.head.appendChild(themeColor);
         //start downloading the hero mandala of the active theme before the app script runs
         var preload = document.createElement('link');

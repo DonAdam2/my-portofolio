@@ -19,7 +19,7 @@
 
 //dark theme (default): black and gold
 :root {
-  --bg: #15181c;
+  --bg: #15181c; //same as themeColors.json (browser chrome and manifest)
   --surface: #20252b;
   --surface-2: #262c33;
   --ink: #f3ede2;
@@ -38,7 +38,7 @@
 
 //light theme: cream, ink and terracotta
 :root[data-theme='light'] {
-  --bg: #f4ece2;
+  --bg: #f4ece2; //same as themeColors.json
   --surface: #fbf7f1;
   --surface-2: #f6efe5;
   --ink: #2a211a;

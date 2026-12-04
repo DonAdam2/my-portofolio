@@ -18,7 +18,8 @@ const path = require('path'),
     jsDirectoryPath,
     stylesDirectoryPath,
     indexHtmlPath,
-  } = require('./paths');
+  } = require('./paths'),
+  themeColors = require('../src/js/constants/themeColors.json');
 
 module.exports = async (env, options) => {
   // the mode variable is passed in package.json scripts (development, production)
@@ -190,6 +191,7 @@ module.exports = async (env, options) => {
             filename: 'index.html',
             favicon: `${publicDirPath}/assets/images/favicon/favicon.ico`,
             faviconType: 'image/x-icon',
+            themeColors,
             meta: {
               title,
               description,
