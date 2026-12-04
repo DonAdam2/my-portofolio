@@ -23,9 +23,13 @@ const HomePage = ({ sectionId }) => {
   usePauseOffscreenAnimations('.hero-art img, .journey-art, .contact-art');
 
   useEffect(() => {
-    const hashId = decodeURIComponent(window.location.hash.slice(1));
+    const hashId = decodeURIComponent(window.location.hash.slice(1)),
+      // a link to the work section with a filter opens on the filtered projects themselves
+      isFilteredWorkLink =
+        hashId === 'work' && new URLSearchParams(window.location.search).has('work');
 
     if (sectionId) scrollToSection(sectionId, false);
+    else if (isFilteredWorkLink) scrollToSection('project-list');
     else if (hashId) scrollToSection(hashId);
   }, [sectionId]);
 
