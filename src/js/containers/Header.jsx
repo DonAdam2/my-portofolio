@@ -104,7 +104,10 @@ const Header = () => {
       <div
         className={`menu-scrim ${isMenuOpen ? 'open' : ''}`}
         aria-hidden="true"
-        onClick={closeMenu}
+        onClick={() => {
+          closeMenu();
+          menuButtonRef.current?.focus();
+        }}
       />
     </div>
   );

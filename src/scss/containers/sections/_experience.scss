@@ -3,6 +3,8 @@
 //the corner flourishes are the top and bottom of one tall mandala file per side
 .experience-frame {
   position: relative;
+  //narrower than other sections, so the corner ornaments hug the timeline
+  max-width: 960px;
 }
 
 .frame-ornament {
@@ -254,6 +256,12 @@ details[open] .more-hint {
 //touch screens have no hover, so the hint stays visible beside the chevron
 @media (hover: none) {
   .more-hint {
+    display: none;
+  }
+
+  //shown once, on the first collapsed role, so the titles below stay on one line
+  .job.current + .job .more-hint {
+    display: inline;
     position: static;
     margin-left: 8px;
     opacity: 1;

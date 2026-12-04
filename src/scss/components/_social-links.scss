@@ -4,13 +4,17 @@
   gap: 10px;
 
   a {
-    width: 44px;
-    height: 44px;
-    border-radius: var(--radius-sm);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 14px;
     border: 1px solid var(--line);
-    display: grid;
-    place-items: center;
+    border-radius: 999px;
     color: var(--muted);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    text-decoration: none;
     transition:
       color 0.2s,
       border-color 0.2s,
@@ -24,23 +28,22 @@
   }
 
   svg {
-    width: 19px;
-    height: 19px;
+    width: 16px;
+    height: 16px;
   }
+}
 
-  a.labelled {
-    width: auto;
-    display: inline-flex;
-    gap: 8px;
-    padding: 0 14px;
-    border-radius: 999px;
-    font-size: var(--text-sm);
-    font-weight: 500;
-    text-decoration: none;
+//in the hero the profile links stay a quiet third level under the two buttons
+.socials.quiet {
+  gap: 4px 18px;
 
-    svg {
-      width: 16px;
-      height: 16px;
+  a {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+
+    &:hover {
+      transform: none;
     }
   }
 }

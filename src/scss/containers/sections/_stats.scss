@@ -1,26 +1,28 @@
 @use '../../generic/variables' as vars;
 
+//the 1px gaps show the line colour behind the cells, so the dividers fit any number of columns
 .stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--surface);
+  background: var(--line);
   overflow: hidden;
 
   @media (max-width: vars.$tablet) {
     //two columns, or one when enlarged text no longer fits
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  }
+
+  @media (max-width: vars.$mobile) {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
   }
 }
 
 .stat {
   padding: 26px 24px;
-  border-right: 1px solid var(--line);
-
-  &:last-child {
-    border-right: 0;
-  }
+  background: var(--surface);
 
   b {
     display: block;
@@ -34,16 +36,6 @@
     font-size: var(--text-sm);
     line-height: 1.35;
     color: var(--muted);
-  }
-
-  @media (max-width: vars.$tablet) {
-    &:nth-child(2) {
-      border-right: 0;
-    }
-
-    &:nth-child(-n + 2) {
-      border-bottom: 1px solid var(--line);
-    }
   }
 
   @media (max-width: vars.$mobile) {

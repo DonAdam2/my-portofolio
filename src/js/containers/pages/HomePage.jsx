@@ -30,14 +30,19 @@ const HomePage = ({ sectionId }) => {
   }, [sectionId]);
 
   useEffect(() => {
-    const scrollToHistoryEntry = () => {
+    // the page restores positions itself, the browser's own restoration would fight the scroll animation
+    window.history.scrollRestoration = 'manual';
+
+    const scrollToHistoryEntry = ({ state }) => {
       const hashId = decodeURIComponent(window.location.hash.slice(1));
 
-      if (hashId) {
-        scrollToSection(hashId);
+      if (typeof state?.scrollY === 'number') {
+        window.scrollTo({ top: state.scrollY, behavior: 'instant' });
+      } else if (hashId) {
+        scrollToSection(hashId, false);
         focusSection(hashId);
       } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: 'instant' });
         focusSection('main');
       }
     };

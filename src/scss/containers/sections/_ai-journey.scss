@@ -234,3 +234,14 @@
 .track.next {
   box-shadow: 0 18px 50px var(--glow);
 }
+
+//phones: the decorative icon gives its column to the paragraph
+@media (max-width: vars.$mobile) {
+  .agents {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .agents-icon {
+    display: none;
+  }
+}

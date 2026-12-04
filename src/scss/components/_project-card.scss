@@ -39,6 +39,8 @@
   .shot-logo img {
     width: 100%;
     padding: 0 14px;
+    //drops the logo image's own off-white background into the stage
+    mix-blend-mode: multiply;
   }
 
   .body {
@@ -85,22 +87,11 @@
     }
   }
 
-  //phones: thumbnail beside the text, so the long list of projects takes less scrolling
-  @media (min-width: #{vars.$mobile-small + 1}) and (max-width: vars.$mobile) {
-    display: grid;
-    grid-template-columns: 38% minmax(0, 1fr);
-
+  //phones: a short image band above full-width text
+  @media (max-width: vars.$mobile) {
     .shot {
-      align-self: start;
-      aspect-ratio: 1;
+      aspect-ratio: 21 / 9;
       padding: 8px;
-      margin: 16px 0 16px 16px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-sm);
-    }
-
-    .shot-logo img {
-      padding: 0;
     }
 
     .body {
@@ -112,24 +103,8 @@
       font-size: var(--text-md);
     }
 
-    p {
-      font-size: var(--text-sm);
-    }
-
     .chips {
       gap: 6px;
-    }
-  }
-
-  //the smallest phones are too narrow for text beside a thumbnail, so the stacked card gets a shorter image
-  @media (max-width: vars.$mobile-small) {
-    .shot {
-      aspect-ratio: 16 / 9;
-      padding: 10px;
-    }
-
-    .body {
-      padding: 16px;
     }
   }
 }

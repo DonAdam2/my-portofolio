@@ -178,16 +178,30 @@
 //short phones: smaller art and tighter spacing, so both buttons stay on the first screen
 @media (max-width: vars.$mobile) and (max-height: 700px) {
   .hero-art {
-    width: min(40vw, 200px);
+    width: min(30vw, 150px);
   }
 
   .hero-grid {
-    gap: 24px;
-    padding-block-start: 20px;
+    gap: 16px;
+    padding-block-start: 12px;
   }
 
   .hero h1 {
-    margin: 14px 0 12px;
+    margin: 10px 0 8px;
+  }
+
+  .status {
+    font-size: var(--text-2xs);
+    padding: 5px 12px;
+  }
+
+  .role {
+    margin-bottom: 8px;
+  }
+
+  .lead {
+    font-size: var(--text-sm);
+    margin-bottom: 18px;
   }
 }
 
@@ -198,11 +212,9 @@
   }
 }
 
-//with enlarged text on the smallest phones, the role line may wrap rather than spill
+//on the smallest phones the typed role keeps no reserved width, so the line can break before the arrow
 @media (max-width: vars.$mobile-small) {
-  .role-target,
   .target-role {
-    white-space: normal;
     min-width: 0;
   }
 }
