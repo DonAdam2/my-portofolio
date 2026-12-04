@@ -222,6 +222,8 @@ const Tooltip = ({
         onMouseEnter={
           isHoverTrigger ? (disabled ? undefined : isHasTouch ? undefined : showTooltip) : undefined
         }
+        onFocus={isHoverTrigger && !disabled ? showTooltip : undefined}
+        onBlur={isHoverTrigger && !disabled ? hideTooltip : undefined}
         onMouseLeave={
           isHoverTrigger ? (disabled ? undefined : isHasTouch ? undefined : hideTooltip) : undefined
         }
@@ -246,8 +248,8 @@ const Tooltip = ({
  on-${newPosition.current} ${isDisplayTooltipIndicator ? 'is-indicator' : ''}`}
               dangerouslySetInnerHTML={{ __html: tooltipContent }}
               style={{
-                color: color ? color : '#ffffff',
-                '--background-color': backgroundColor ? backgroundColor : 'rgba(97, 97, 97, 0.92)',
+                color: color ? color : 'var(--ink)',
+                '--background-color': backgroundColor ? backgroundColor : 'var(--surface-2)',
                 ...(customPosition ? customPosition : styles),
                 ...(newPosition.current === availableTooltipPositions.left ||
                 newPosition.current === availableTooltipPositions.top

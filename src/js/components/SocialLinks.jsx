@@ -5,7 +5,7 @@ import Tooltip from '@/js/components/shared/Tooltip';
 import Icon from '@/js/components/Icon';
 
 const SocialLinks = ({ className = '' }) => (
-  <div className={`socials ${className}`} aria-label="Profiles">
+  <div className={`socials ${className}`} role="group" aria-label="Profiles">
     {socialLinks.map(({ label, href, icon }) => (
       <Tooltip
         key={icon}
@@ -14,7 +14,12 @@ const SocialLinks = ({ className = '' }) => (
         tooltipContent={label}
         className="no-wrap-text"
       >
-        <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label}>
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${label} (opens in new tab)`}
+        >
           <Icon name={icon} />
         </a>
       </Tooltip>

@@ -22,7 +22,8 @@ const Writing = () => (
             <div className="post-links">
               {links.map(({ label, href }) => (
                 <a key={href} href={href} target="_blank" rel="noopener noreferrer">
-                  {label} <Icon name="arrow" />
+                  {label} <Icon name="external" />
+                  <span className="visually-hidden"> (opens in new tab)</span>
                 </a>
               ))}
             </div>
@@ -38,7 +39,7 @@ const Writing = () => (
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`${name}, ${stars} stars on GitHub`}
+            aria-label={`${name}, ${stars} stars on GitHub (opens in new tab)`}
           >
             {name} <Icon name="star" />
             {stars}
