@@ -15,6 +15,9 @@ const useTheme = () => {
     const nextTheme = theme === 'light' ? 'dark' : 'light';
 
     document.documentElement.dataset.theme = nextTheme;
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', nextTheme === 'light' ? '#f4ece2' : '#15181c');
     try {
       localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
     } catch {

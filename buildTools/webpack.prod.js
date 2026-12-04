@@ -115,7 +115,7 @@ module.exports = async (env, options) => {
       }),
       new WebpackPwaManifest({
         filename: 'manifest.webmanifest',
-        background_color: '#000000',
+        background_color: '#15181c',
         display: 'standalone',
         scope: '/',
         start_url: '/',

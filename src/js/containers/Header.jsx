@@ -53,7 +53,14 @@ const Header = () => {
     ));
 
   return (
-    <div className="header-wrapper" ref={wrapperRef}>
+    <div
+      className="header-wrapper"
+      ref={wrapperRef}
+      onBlur={(e) => {
+        // tabbing out of the open menu closes it, so focus never lands behind the panel
+        if (isMenuOpen && !wrapperRef.current.contains(e.relatedTarget)) closeMenu();
+      }}
+    >
       <header className={`header ${isScrolled ? 'scrolled' : ''}`}>
         <div className="wrap header-bar">
           <SectionLink

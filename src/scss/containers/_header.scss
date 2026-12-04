@@ -20,7 +20,7 @@
 }
 
 .header-bar {
-  height: vars.$header-height;
+  min-height: vars.$header-height;
   display: flex;
   align-items: center;
   gap: 24px;
@@ -28,6 +28,7 @@
 
 .logo {
   display: flex;
+  min-width: 0;
   align-items: center;
   gap: 10px;
   text-decoration: none;
@@ -36,8 +37,9 @@
 }
 
 .logo-mark {
-  width: 38px;
-  height: 38px;
+  flex-shrink: 0;
+  width: 2.75em;
+  height: 2.75em;
   border-radius: 50%;
   border: 1.5px solid var(--gold);
   display: grid;
@@ -203,4 +205,11 @@
   .logo {
     white-space: nowrap;
   }
+}
+
+//with enlarged text the name gives way before the controls do
+.logo > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }

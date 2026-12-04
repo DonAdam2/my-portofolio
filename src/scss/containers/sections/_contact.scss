@@ -8,7 +8,7 @@
   overflow: hidden;
 
   h2 {
-    font-size: clamp(30px, 4vw, 48px);
+    font-size: clamp(1.875rem, 4vw, 3rem);
     line-height: 1.12;
     margin: 12px 0 14px;
   }
@@ -53,6 +53,7 @@
 }
 
 .copy-email-address {
+  overflow-wrap: anywhere;
   color: var(--ink);
   font-weight: 500;
   user-select: all;

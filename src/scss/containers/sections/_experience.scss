@@ -264,3 +264,10 @@ details[open] .more-hint {
     display: inline;
   }
 }
+
+//declared here, after the base rule, so it wins: no sliding open for reduced motion
+@media (prefers-reduced-motion: reduce) {
+  .job details::details-content {
+    transition: none;
+  }
+}

@@ -20,7 +20,7 @@
   }
 
   h3 {
-    font: 700 30px/1.15 var(--font-display);
+    font: 700 1.875rem/1.15 var(--font-display);
     margin: 8px 0 10px;
   }
 
@@ -91,4 +91,9 @@
   font-size: var(--text-2xs);
   font-weight: 600;
   opacity: 0.75;
+}
+
+//the light palette has no contrast to spare for a faded count
+:root[data-theme='light'] .filter-count {
+  opacity: 1;
 }

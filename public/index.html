@@ -12,6 +12,10 @@
         if (isLight) {
           document.documentElement.dataset.theme = 'light';
         }
+        var themeColor = document.createElement('meta');
+        themeColor.name = 'theme-color';
+        themeColor.content = isLight ? '#f4ece2' : '#15181c';
+        document.head.appendChild(themeColor);
         //start downloading the hero mandala of the active theme before the app script runs
         var preload = document.createElement('link');
         preload.rel = 'preload';
