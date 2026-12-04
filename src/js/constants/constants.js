@@ -343,6 +343,7 @@ export const repositories = [
   { name: 'react-language-router-v6', stars: 6 },
 ].map((repo) => ({ ...repo, href: `${GITHUB_URL}${repo.name}` }));
 
+// main jobs in order, each followed by the part-time roles that ran alongside it
 export const jobs = [
   {
     title: 'Lead Front-End Engineer',
@@ -361,6 +362,7 @@ export const jobs = [
     title: 'Senior Front-End Engineer',
     where: 'Tamm · Dammam, KSA · Remote, part-time',
     time: 'Jun 2025 – Mar 2026',
+    isPartTime: true,
     items: [
       "Built Tamm's no-code storefront builder: publishing with page screenshots, footer, mobile drawer, localisation and shared auth with the seller dashboard.",
       'Delivered seller-dashboard features: store design, static pages, a Notion-style editor (Novel) for products and pages, and dashboard charts.',
@@ -373,21 +375,11 @@ export const jobs = [
     title: 'Senior Front-End Engineer',
     where: 'Kafeel · Riyadh, KSA · Remote, part-time',
     time: 'Dec 2023 – Jan 2025',
+    isPartTime: true,
     items: [
       "Built the website (used by admins and workers) and the admin dashboard of Kafeel's recruitment platform, connecting employers in Saudi Arabia with skilled workers already in the Kingdom.",
       'Localised both apps into Arabic, English, Hindi, Bengali, Persian and other languages, with right-to-left and left-to-right layouts.',
       'Stack: React, Vite, TanStack Query and Tailwind CSS.',
-    ],
-  },
-  {
-    title: 'Senior Front-End Engineer',
-    where: 'Signit · Riyadh, KSA · Remote, part-time',
-    time: 'Feb 2022 – May 2022',
-    items: [
-      'Built the React, TypeScript and Redux architecture.',
-      'Integrated PDFTron for secure digital signatures.',
-      'Built a custom language router with Locize localisation.',
-      'Set up Sentry, Mixpanel and PostHog feature flags.',
     ],
   },
   {
@@ -397,6 +389,18 @@ export const jobs = [
     items: [
       'Shipped customer-facing React and TypeScript apps for major telecom operators.',
       'Maintained the CSR and Self-Care flagship platforms; Cypress, Mocha, Chai and Enzyme tests.',
+    ],
+  },
+  {
+    title: 'Senior Front-End Engineer',
+    where: 'Signit · Riyadh, KSA · Remote, part-time',
+    time: 'Feb 2022 – May 2022',
+    isPartTime: true,
+    items: [
+      'Built the React, TypeScript and Redux architecture.',
+      'Integrated PDFTron for secure digital signatures.',
+      'Built a custom language router with Locize localisation.',
+      'Set up Sentry, Mixpanel and PostHog feature flags.',
     ],
   },
   {
@@ -413,6 +417,7 @@ export const jobs = [
     title: 'Senior Front-End Engineer',
     where: 'Floward · London, UK · Remote, part-time',
     time: 'Jan 2021 – Jul 2021',
+    isPartTime: true,
     items: [
       'Built Floward Premium in Next.js with Arabic and English.',
       'Built the Floward SSO app, Help Center and Share Feelings apps.',

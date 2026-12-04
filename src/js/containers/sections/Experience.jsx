@@ -27,8 +27,11 @@ const Experience = () => (
         description="Global companies and fast-growing startups, remote and on-site. Select a role for details."
       />
       <div className="timeline">
-        {jobs.map(({ title, where, time, isCurrent, items }) => (
-          <Reveal className={`job ${isCurrent ? 'current' : ''}`} key={`${where}${time}`}>
+        {jobs.map(({ title, where, time, isCurrent, isPartTime, items }) => (
+          <Reveal
+            className={`job ${isCurrent ? 'current' : ''} ${isPartTime ? 'side' : ''}`}
+            key={`${where}${time}`}
+          >
             <details open={isCurrent}>
               <summary className="job-head">
                 <div>

@@ -103,6 +103,46 @@
     box-shadow: 0 0 0 6px var(--glow);
   }
 
+  //a part-time role that ran alongside the main job above it: it branches off the line,
+  //with a smaller hollow dot and a smaller title
+  &.side {
+    padding-left: 70px;
+    padding-bottom: 28px;
+
+    &::before {
+      left: 30px;
+      top: 8px;
+      width: 10px;
+      height: 10px;
+      border-width: 1.5px;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 13px;
+      width: 30px;
+      border-top: 1.5px solid var(--line);
+    }
+
+    h3 {
+      font-size: var(--text-lg);
+    }
+
+    @media (max-width: vars.$mobile) {
+      padding-left: 52px;
+
+      &::before {
+        left: 20px;
+      }
+
+      &::after {
+        width: 20px;
+      }
+    }
+  }
+
   h3 {
     font-size: var(--text-xl);
   }
