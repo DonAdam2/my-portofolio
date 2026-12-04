@@ -48,8 +48,8 @@ const AiJourney = () => (
             <span className="eyebrow">How I work</span>
             <h3>{agentsWorkflow.title}</h3>
             <p>{agentsWorkflow.description}</p>
-            <Chips items={agentsWorkflow.chips} />
           </div>
+          <Chips items={agentsWorkflow.chips} className="agents-chips" />
         </Reveal>
         <div className="milestones">
           {milestones.map(({ time, title, description }) => (

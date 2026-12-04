@@ -15,16 +15,18 @@
     display: none;
   }
 
-  //every screenshot sits on the same light stage, whatever its own background
+  //every screenshot sits on the same light stage, inset like a framed print
   .shot {
-    border-bottom: 1px solid var(--line);
-    padding: 16px;
-    aspect-ratio: 16 / 10;
+    margin: 10px 10px 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    aspect-ratio: 2 / 1;
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    background: var(--logo-shot-bg);
+    background: var(--shot-bg);
 
     img {
       max-height: 100%;
@@ -40,7 +42,7 @@
   }
 
   .body {
-    padding: 20px 20px 22px;
+    padding: 18px 20px 20px;
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -74,8 +76,7 @@
       grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
 
       .shot {
-        border-bottom: 0;
-        border-right: 1px solid var(--line);
+        margin: 10px 0 10px 10px;
       }
 
       .body {
@@ -124,11 +125,16 @@
   @media (max-width: vars.$mobile-small) {
     .shot {
       aspect-ratio: 16 / 9;
-      padding: 12px;
+      padding: 10px;
     }
 
     .body {
       padding: 16px;
     }
   }
+}
+
+//on the dark theme the screenshots are toned down with their panel, so they don't outshine the gold
+:root:not([data-theme='light']) .card .shot {
+  filter: brightness(0.9);
 }

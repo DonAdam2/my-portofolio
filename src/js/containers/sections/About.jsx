@@ -22,7 +22,7 @@ const About = () => (
       </Reveal>
       <Reveal>
         <span className="eyebrow">About me</span>
-        <h2 className="display">Engineer, team lead, student of AI</h2>
+        <h2 className="display">Engineer, team&nbsp;lead, student of AI</h2>
         <p>
           I&apos;m a frontend engineer based in <strong>Nicosia, Cyprus</strong>. For more than{' '}
           {getYears(CAREER_START_DATE)} years I&apos;ve built web and mobile products at companies

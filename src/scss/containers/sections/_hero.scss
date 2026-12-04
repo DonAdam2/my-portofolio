@@ -32,7 +32,9 @@
 
 .status {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
+  width: fit-content;
+  max-width: 100%;
   gap: 10px;
   padding: 7px 14px;
   border: 1px solid var(--line);
@@ -44,6 +46,8 @@
 
   .dot {
     flex-shrink: 0;
+    //centred on the first line of text, also when the pill wraps
+    margin-top: 0.55em;
     width: 8px;
     height: 8px;
     border-radius: 50%;
@@ -154,6 +158,13 @@
     }
   }
 
+  .scroll-hint {
+    display: none;
+  }
+}
+
+//on screens tall enough to show the top of the stats strip, the hint repeats what is already visible
+@media (min-height: 800px) {
   .scroll-hint {
     display: none;
   }

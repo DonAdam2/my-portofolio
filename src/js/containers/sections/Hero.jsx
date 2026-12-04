@@ -54,7 +54,7 @@ const Hero = () => (
         <p className="lead">
           {getYears(CAREER_START_DATE)}+ years building React and Next.js products for global
           companies. Today I lead a team of seven frontend engineers at Signit and ship LLM features
-          to real users. Next: engineering AI systems end to end.
+          to real users. Next: engineering AI systems end&nbsp;to&nbsp;end.
         </p>
         <div className="cta">
           <SectionLink sectionId="work" className="btn btn-primary">

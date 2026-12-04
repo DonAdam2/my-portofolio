@@ -31,7 +31,8 @@
   --gold-ink: #1a1408;
   --glow: rgba(216, 169, 74, 0.18);
   --chip: rgba(216, 169, 74, 0.1);
-  --logo-shot-bg: #f8f8f9;
+  //the light stage project screenshots sit on, matching the screenshots' own background
+  --shot-bg: #f8f8f9;
 
   color-scheme: dark;
 }

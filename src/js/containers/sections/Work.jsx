@@ -10,6 +10,11 @@ import Chips from '@/js/components/Chips';
 
 const ALL_PROJECTS = 'all';
 
+// the date range ends the featured label and never breaks across lines
+const featuredLabelSeparatorIndex = featuredProject.eyebrow.lastIndexOf('· ') + 2,
+  featuredLabel = featuredProject.eyebrow.slice(0, featuredLabelSeparatorIndex),
+  featuredDates = featuredProject.eyebrow.slice(featuredLabelSeparatorIndex);
+
 const getProjectCount = (filterId) =>
   filterId === ALL_PROJECTS
     ? projects.length
@@ -34,9 +39,9 @@ const Work = () => {
             <LazyImage src={featuredProject.image} alt={featuredProject.imageAlt} />
           </div>
           <div>
-            {/* the date range never breaks across lines */}
             <span className="eyebrow">
-              {featuredProject.eyebrow.replace(' – ', '\u00a0–\u00a0')}
+              {featuredLabel}
+              <span className="no-wrap-text">{featuredDates}</span>
             </span>
             <h3>{featuredProject.title}</h3>
             <div className="meta">{featuredProject.meta}</div>

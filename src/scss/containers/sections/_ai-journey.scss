@@ -70,7 +70,7 @@
 .agents {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
   gap: 18px 22px;
   align-items: start;
   padding: 26px 30px;
@@ -88,9 +88,10 @@
     color: var(--muted);
   }
 
+  //tablets and phones keep the icon beside the text instead of on a row of its own
   @media (max-width: vars.$tablet) {
-    grid-template-columns: 1fr;
     padding: 24px;
+    gap: 14px 16px;
   }
 }
 
@@ -112,46 +113,110 @@
 
 .milestones {
   grid-column: 1 / -1;
+  position: relative;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
+  gap: 24px;
+  margin-top: 18px;
+  padding-top: 30px;
 
-  @media (max-width: vars.$tablet) {
-    grid-template-columns: repeat(2, 1fr);
+  //the gold line the milestones hang from, like the experience timeline
+  &::before {
+    content: '';
+    position: absolute;
+    top: 7px;
+    left: 0;
+    right: 0;
+    height: 1.5px;
+    background: linear-gradient(
+      90deg,
+      var(--gold),
+      color-mix(in srgb, var(--gold) 25%, transparent)
+    );
   }
 
-  @media (max-width: vars.$mobile) {
+  @media (max-width: vars.$tablet) {
     grid-template-columns: 1fr;
+    gap: 22px;
+    margin: 8px 0 0 7px;
+    padding: 0 0 0 28px;
+
+    &::before {
+      top: 6px;
+      bottom: 6px;
+      left: 0;
+      right: auto;
+      width: 1.5px;
+      height: auto;
+      background: linear-gradient(
+        180deg,
+        var(--gold),
+        color-mix(in srgb, var(--gold) 25%, transparent)
+      );
+    }
   }
 }
 
 .milestone {
-  padding: 18px 18px 20px;
-  border-radius: var(--radius-sm);
-  border: 1px dashed var(--line);
-  background: var(--bg-2);
+  position: relative;
 
-  //the gold dates need the lighter surface to pass contrast in the light theme
-  :root[data-theme='light'] & {
-    background: var(--surface);
+  &::before {
+    content: '';
+    position: absolute;
+    top: -30px;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--gold);
+    box-sizing: border-box;
+
+    @media (max-width: vars.$tablet) {
+      top: 4px;
+      left: -35px;
+    }
+  }
+
+  &:last-child::before {
+    background: var(--gold);
+    box-shadow: 0 0 0 6px var(--glow);
   }
 
   time {
-    font-size: var(--text-2xs);
-    letter-spacing: 0.14em;
+    font-size: var(--text-sm);
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--gold);
-    font-weight: 600;
+    font-weight: 700;
   }
 
   h4 {
     margin: 6px 0 4px;
-    font-size: var(--text-md);
+    font-size: var(--text-lg);
   }
 
   p {
     margin: 0;
     font-size: var(--text-sm);
     color: var(--muted);
+  }
+}
+
+@media (min-width: #{vars.$tablet + 1}) {
+  .agents {
+    grid-template-columns: auto minmax(0, 60ch) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .agents-chips {
+    justify-content: flex-end;
+    align-content: center;
+  }
+}
+
+@media (max-width: vars.$tablet) {
+  .agents-chips {
+    grid-column: 1 / -1;
   }
 }
