@@ -6,7 +6,7 @@
   overflow: hidden;
 
   h1 {
-    font-size: mixins.fluid-size(2.75rem, 6.4vw, 5rem);
+    font-size: mixins.fluid-size(2.75rem, 6.4vw, 5rem, mixins.word-fit('100vw - 36px', 4));
     line-height: 1.02;
     margin: 22px 0 18px;
   }
@@ -23,7 +23,7 @@
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   align-items: center;
   gap: 40px;
   // leaves the top of the stats strip in view on a laptop screen
@@ -130,7 +130,7 @@
 
 @media (max-width: vars.$tablet-em) {
   .hero-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     min-height: auto;
     padding-block-start: 32px;
     text-align: center;

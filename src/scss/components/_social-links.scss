@@ -39,7 +39,7 @@
 //in even columns (three, two on phones) so the long last link never sits alone on a ragged row
 .socials.quiet {
   display: grid;
-  grid-template-columns: repeat(3, max-content);
+  grid-template-columns: repeat(3, minmax(0, max-content));
   gap: 4px 22px;
 
   //the long last link takes two columns, so it doesn't stretch the one it starts in
@@ -48,7 +48,7 @@
   }
 
   @media (max-width: vars.$mobile) {
-    grid-template-columns: repeat(2, max-content);
+    grid-template-columns: repeat(2, minmax(0, max-content));
 
     a:last-child:nth-child(odd) {
       grid-column: 1 / -1;
