@@ -51,7 +51,35 @@ registerRoute(
 );
 
 /************** cache images **************/
-const imagesMaxEntries = 60;
+const imagesMaxEntries = 60,
+  imagesCacheName = 'images';
+
+// light and dark mandalas share a name apart from the theme prefix (lightAbout / darkAbout, lightLeft / left)
+const getMandalaName = (url) =>
+  url.pathname.includes('/mandala/')
+    ? url.pathname
+        .split('/')
+        .pop()
+        .split('.')[0]
+        .replace(/^(light|dark)/, '')
+        .toLowerCase()
+    : null;
+
+// offline, only the first theme's mandalas are cached: answer a switched theme's request with those
+const otherThemeMandalaFallback = {
+  handlerDidError: async ({ request }) => {
+    const mandalaName = getMandalaName(new URL(request.url));
+
+    if (!mandalaName) return undefined;
+
+    const cache = await caches.open(imagesCacheName),
+      cachedRequest = (await cache.keys()).find(
+        ({ url }) => getMandalaName(new URL(url)) === mandalaName
+      );
+
+    return cachedRequest ? cache.match(cachedRequest) : undefined;
+  },
+};
 
 registerRoute(
   // urls sent to cache by the page carry no destination, so images are also matched by extension
@@ -59,8 +87,9 @@ registerRoute(
     url.origin === self.location.origin &&
     (request.destination === 'image' || /\.(webp|svg|png|jpe?g|gif|ico)$/.test(url.pathname)),
   new CacheFirst({
-    cacheName: 'images',
+    cacheName: imagesCacheName,
     plugins: [
+      otherThemeMandalaFallback,
       new CacheableResponsePlugin({
         statuses: [0, 200],
       }),
