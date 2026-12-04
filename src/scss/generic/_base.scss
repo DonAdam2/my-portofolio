@@ -37,6 +37,8 @@ h3,
 h4 {
   margin: 0;
   text-wrap: balance;
+  //a long word at a large text size breaks instead of running out of its card
+  overflow-wrap: anywhere;
 }
 
 p,
