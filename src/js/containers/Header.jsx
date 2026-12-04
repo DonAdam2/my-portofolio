@@ -17,9 +17,25 @@ const Header = () => {
     activeId = useScrollSpy(sectionIds),
     isScrolled = useScrolled(),
     wrapperRef = useRef(null),
-    menuButtonRef = useRef(null);
+    menuButtonRef = useRef(null),
+    hasMountedRef = useRef(false);
 
   const closeMenu = () => setIsMenuOpen(false);
+
+  // the address follows the highlighted section (plain / on the hero); replacing the entry
+  // keeps back for the jumps, and keeping its state keeps the router's and the saved position.
+  // Skipped on the first render, so a shared #section link is still there for the page to open on
+  useEffect(() => {
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true;
+      return;
+    }
+
+    const url = activeId ? `/#${activeId}` : '/';
+
+    if (`${window.location.pathname}${window.location.hash}` !== url)
+      window.history.replaceState(window.history.state, '', url);
+  }, [activeId]);
 
   // lock <html>, the element that scrolls: locking <body> would detach the sticky header
   useLockScroll({ targetElement: document.documentElement, immediate: isMenuOpen });
