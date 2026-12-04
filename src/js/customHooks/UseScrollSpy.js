@@ -1,26 +1,44 @@
 import { useEffect, useState } from 'react';
 
-// returns the id of the section in the middle of the viewport
+// returns the id of the last section whose top passed the middle of the viewport,
+// the first section above it (hero) and the last one at the bottom of the page
 const useScrollSpy = (sectionIds) => {
-  const [activeId, setActiveId] = useState(null);
+  const [activeId, setActiveId] = useState(sectionIds[0]);
 
   useEffect(() => {
-    if (!('IntersectionObserver' in window)) return;
+    let frame = null;
 
-    const observer = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActiveId(entry.target.id);
-        }),
-      { rootMargin: '-45% 0px -50% 0px' }
-    );
+    const updateActiveId = () => {
+      const middle = window.innerHeight / 2,
+        isAtBottom =
+          window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
 
-    sectionIds.forEach((id) => {
-      const section = document.getElementById(id);
-      if (section) observer.observe(section);
-    });
+      if (isAtBottom) {
+        setActiveId(sectionIds[sectionIds.length - 1]);
+        return;
+      }
 
-    return () => observer.disconnect();
+      const passedIds = sectionIds.filter(
+        (id) => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= middle
+      );
+
+      setActiveId(passedIds.length ? passedIds[passedIds.length - 1] : sectionIds[0]);
+    };
+
+    const handleScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(updateActiveId);
+    };
+
+    updateActiveId();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
   }, [sectionIds]);
 
   return activeId;
