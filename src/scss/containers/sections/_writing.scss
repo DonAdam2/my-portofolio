@@ -99,6 +99,7 @@
 
     color: var(--accent-on-tint);
     border-color: color-mix(in srgb, var(--gold) 45%, transparent);
+    border-radius: 999px;
     display: inline-flex;
     align-items: center;
     gap: 6px;
