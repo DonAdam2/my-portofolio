@@ -355,7 +355,7 @@ export const jobs = [
   },
   {
     title: 'Senior Front-End Engineer',
-    where: 'Tamm · Saudi Arabia · Remote, part-time',
+    where: 'Tamm · Dammam, KSA · Remote, part-time',
     time: 'Jun 2025 – Mar 2026',
     items: [
       "Built Tamm's no-code storefront builder: publishing with page screenshots, footer, mobile drawer, localisation and shared auth with the seller dashboard.",
