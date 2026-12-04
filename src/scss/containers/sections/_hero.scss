@@ -153,9 +153,10 @@
     text-align: left;
   }
 
+  //also capped by the screen's height, so a tablet shows the name, role and both buttons first
   .hero-art {
     order: -1;
-    width: min(78vw, 380px);
+    width: min(78vw, 380px, 32vh);
     margin: 0 auto;
 
     //small enough for the name, role and both buttons to fit on a phone's first screen
