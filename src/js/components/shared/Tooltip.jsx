@@ -25,6 +25,7 @@ const Tooltip = ({
     [show, setShow] = useState(false),
     [styles, setStyles] = useState({}),
     tooltipWrapperRef = useRef(null),
+    hideTimeoutRef = useRef(null),
     tooltipMessage = useRef(null),
     newPosition = useRef(position),
     space = 15,
@@ -70,10 +71,30 @@ const Tooltip = ({
   };
 
   const hideTooltip = () => {
+    clearTimeout(hideTimeoutRef.current);
     if (show) {
       setShow(false);
     }
   };
+
+  // a short delay lets the pointer move from the trigger onto the tooltip without it closing
+  const scheduleHideTooltip = () => {
+    clearTimeout(hideTimeoutRef.current);
+    hideTimeoutRef.current = setTimeout(hideTooltip, 150);
+  };
+
+  const keepTooltipOpen = () => clearTimeout(hideTimeoutRef.current);
+
+  useEffect(() => {
+    if (!show) return;
+
+    const hideOnEscape = (e) => e.key === 'Escape' && setShow(false);
+    document.addEventListener('keydown', hideOnEscape);
+
+    return () => document.removeEventListener('keydown', hideOnEscape);
+  }, [show]);
+
+  useEffect(() => () => clearTimeout(hideTimeoutRef.current), []);
 
   const getStylesList = useCallback(() => {
     if (tooltipWrapperRef.current) {
@@ -225,7 +246,13 @@ const Tooltip = ({
         onFocus={isHoverTrigger && !disabled ? showTooltip : undefined}
         onBlur={isHoverTrigger && !disabled ? hideTooltip : undefined}
         onMouseLeave={
-          isHoverTrigger ? (disabled ? undefined : isHasTouch ? undefined : hideTooltip) : undefined
+          isHoverTrigger
+            ? disabled
+              ? undefined
+              : isHasTouch
+                ? undefined
+                : scheduleHideTooltip
+            : undefined
         }
         onTouchStart={
           isHoverTrigger ? (disabled ? undefined : isHasTouch ? showTooltip : undefined) : undefined
@@ -243,6 +270,8 @@ const Tooltip = ({
             <span
               ref={tooltipMessage}
               role="tooltip"
+              onMouseEnter={isHoverTrigger ? keepTooltipOpen : undefined}
+              onMouseLeave={isHoverTrigger ? scheduleHideTooltip : undefined}
               className={`tooltip-message
               ${className}
  on-${newPosition.current} ${isDisplayTooltipIndicator ? 'is-indicator' : ''}`}

@@ -3,13 +3,13 @@
   --font-body: 'Mulish', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --max-width: 1160px;
 
-  //type scale; headings and stats use larger display sizes
-  --text-2xs: 12px;
-  --text-xs: 13px;
-  --text-sm: 14px;
-  --text-md: 16px;
-  --text-lg: 18px;
-  --text-xl: 20px;
+  //type scale in rem, so text follows the browser's font size; headings and stats use display sizes
+  --text-2xs: 0.75rem;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
 
   --radius-xs: 6px;
   --radius-sm: 12px;

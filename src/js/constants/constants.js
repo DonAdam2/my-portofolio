@@ -1,15 +1,25 @@
 //images
 import signItImage from '@/public/assets/images/projects/signIt.webp';
 import tammSellerImage from '@/public/assets/images/projects/tamm-seller.webp';
+import tammSellerImageSmall from '@/public/assets/images/projects/tamm-seller-360.webp';
 import tammWmsImage from '@/public/assets/images/projects/tamm-wms.webp';
+import tammWmsImageSmall from '@/public/assets/images/projects/tamm-wms-360.webp';
 import kafeelImage from '@/public/assets/images/projects/kafeel.webp';
+import kafeelImageSmall from '@/public/assets/images/projects/kafeel-360.webp';
 import flowardPremiumImage from '@/public/assets/images/projects/flowardPremium.webp';
+import flowardPremiumImageSmall from '@/public/assets/images/projects/flowardPremium-360.webp';
 import flowardSSOImage from '@/public/assets/images/projects/flowardSSO.webp';
+import flowardSSOImageSmall from '@/public/assets/images/projects/flowardSSO-360.webp';
 import shareFeelingsImage from '@/public/assets/images/projects/shareFeelings.webp';
+import shareFeelingsImageSmall from '@/public/assets/images/projects/shareFeelings-360.webp';
 import flowardHubImage from '@/public/assets/images/projects/flowardHub.webp';
+import flowardHubImageSmall from '@/public/assets/images/projects/flowardHub-360.webp';
 import keepConnectImage from '@/public/assets/images/projects/keepConnect.webp';
+import keepConnectImageSmall from '@/public/assets/images/projects/keepConnect-360.webp';
 import trinitiImage from '@/public/assets/images/projects/tiniti.webp';
+import trinitiImageSmall from '@/public/assets/images/projects/tiniti-360.webp';
 import fxprimusImage from '@/public/assets/images/projects/fxprimus.webp';
+import fxprimusImageSmall from '@/public/assets/images/projects/fxprimus-360.webp';
 //helpers
 import { getYears } from '@/js/constants/helpers';
 
@@ -158,6 +168,7 @@ export const projects = [
     description:
       'Print-on-demand platform in Saudi Arabia. Built the no-code storefront builder (publishing, footer, mobile drawer, localisation), the seller dashboard and checkout integrations (Tamara, Apple Pay, TikTok pixel).',
     image: tammSellerImage,
+    imageSmall: tammSellerImageSmall,
     imageAlt: 'Tamm seller dashboard on desktop, laptop, tablet and phone',
     tags: ['ecommerce', 'platform'],
     chips: ['React', 'TypeScript', 'TanStack Query', 'Tailwind', 'Monorepo'],
@@ -168,6 +179,7 @@ export const projects = [
     description:
       'Built warehouse operations apps from scratch: WMS, picking and packing, with bulk-order, tote and multi-item flows, locations, materials and workstations, packaged as desktop apps.',
     image: tammWmsImage,
+    imageSmall: tammWmsImageSmall,
     imageAlt: 'Tamm warehouse apps: WMS on desktop, packer on laptop, picker on tablet and phone',
     tags: ['platform'],
     chips: ['React', 'Ant Design', 'Tauri', 'Vite'],
@@ -178,6 +190,7 @@ export const projects = [
     description:
       'Recruitment platform in Riyadh connecting employers with skilled workers already in Saudi Arabia. Built the website for admins and workers and the admin dashboard, localised into Arabic, English, Hindi, Bengali, Persian and more.',
     image: kafeelImage,
+    imageSmall: kafeelImageSmall,
     imageAlt: 'Kafeel logo',
     isLogo: true,
     tags: ['platform'],
@@ -189,6 +202,7 @@ export const projects = [
     description:
       'Next.js e-commerce for VIP customers in Arabic and English, with social login and Apple Pay.',
     image: flowardPremiumImage,
+    imageSmall: flowardPremiumImageSmall,
     imageAlt: 'Floward Premium site screens',
     tags: ['ecommerce'],
     chips: ['Next.js', 'Redux', 'Apple Pay'],
@@ -198,6 +212,7 @@ export const projects = [
     title: 'Floward SSO',
     description: 'Single sign-on app for secure customer authentication across Floward services.',
     image: flowardSSOImage,
+    imageSmall: flowardSSOImageSmall,
     imageAlt: 'Floward SSO screens',
     tags: ['platform'],
     chips: ['React', 'Webpack', 'Auth'],
@@ -208,6 +223,7 @@ export const projects = [
     description:
       'Send personalised gifts with videos, messages or links, on a custom multilingual router.',
     image: shareFeelingsImage,
+    imageSmall: shareFeelingsImageSmall,
     imageAlt: 'Share Feelings app screens',
     tags: ['ecommerce'],
     chips: ['React', 'i18n'],
@@ -218,6 +234,7 @@ export const projects = [
     description:
       'Internal operations dashboard: auth, payments, orders, products, drivers and live notifications.',
     image: flowardHubImage,
+    imageSmall: flowardHubImageSmall,
     imageAlt: 'Floward Hub dashboard screens',
     tags: ['platform', 'realtime'],
     chips: ['React', 'Socket.IO', 'Redux'],
@@ -228,6 +245,7 @@ export const projects = [
     description:
       'Led the frontend team and tickets. Open multiple sites in one tab while chatting and browsing your account.',
     image: keepConnectImage,
+    imageSmall: keepConnectImageSmall,
     imageAlt: 'KeepConnect app screens',
     tags: ['realtime'],
     chips: ['React', 'Socket.IO', 'Team lead'],
@@ -238,6 +256,7 @@ export const projects = [
     description:
       'Role-based admin for agents, subscriptions, refunds, email templates and products, with IndexedDB.',
     image: trinitiImage,
+    imageSmall: trinitiImageSmall,
     imageAlt: 'Triniti admin screens',
     tags: ['platform'],
     chips: ['React', 'Redux', 'IndexedDB'],
@@ -248,6 +267,7 @@ export const projects = [
     description:
       'Trading website across 4 domains and 13 languages, with live market data over web sockets.',
     image: fxprimusImage,
+    imageSmall: fxprimusImageSmall,
     imageAlt: 'FXPRIMUS trading site screens',
     tags: ['realtime'],
     chips: ['Angular 7', 'Drupal', 'WebSockets'],

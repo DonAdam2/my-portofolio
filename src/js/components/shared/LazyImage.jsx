@@ -4,8 +4,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 const TRANSPARENT_PIXEL =
   'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 
-const LazyImage = ({ src, alt, className, loaderIcon, width, height }) => {
+const LazyImage = ({ src, srcSet, sizes, alt, className, loaderIcon, width, height }) => {
   const [imgSrc, setImgSrc] = useState(loaderIcon ? loaderIcon : TRANSPARENT_PIXEL),
+    [isInView, setIsInView] = useState(false),
     imageRef = useRef(null);
 
   const loadImage = useCallback(
@@ -16,6 +17,7 @@ const LazyImage = ({ src, alt, className, loaderIcon, width, height }) => {
             const { isIntersecting } = entry;
             if (isIntersecting) {
               setImgSrc(src);
+              setIsInView(true);
               observer.unobserve(element);
             }
           });
@@ -45,6 +47,7 @@ const LazyImage = ({ src, alt, className, loaderIcon, width, height }) => {
       }}
       className={className}
       src={imgSrc}
+      {...(isInView && srcSet ? { srcSet, sizes } : {})}
       alt={alt}
       decoding="async"
       {...(width ? { width } : {})}

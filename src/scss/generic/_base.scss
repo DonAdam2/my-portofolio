@@ -15,7 +15,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 16px/1.65 var(--font-body);
+  font: var(--text-md) / 1.65 var(--font-body);
   -webkit-font-smoothing: antialiased;
   transition:
     background 0.35s,
@@ -296,5 +296,9 @@ main:focus,
   .reveal {
     opacity: 1;
     transform: none;
+  }
+
+  details::details-content {
+    transition: none;
   }
 }

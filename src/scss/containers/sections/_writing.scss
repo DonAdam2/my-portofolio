@@ -56,7 +56,8 @@
 .post-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 18px;
+  //rows sit far enough apart that their 44px tap areas don't overlap
+  gap: 21px 18px;
   margin-top: 4px;
   font-size: var(--text-sm);
   font-weight: 600;
