@@ -97,7 +97,7 @@
   .chip {
     @include mixins.touch-target;
 
-    color: var(--gold);
+    color: var(--accent-on-tint);
     border-color: color-mix(in srgb, var(--gold) 45%, transparent);
     display: inline-flex;
     align-items: center;
@@ -106,7 +106,6 @@
 
     &:hover {
       border-color: var(--gold);
-      color: var(--gold);
     }
   }
 

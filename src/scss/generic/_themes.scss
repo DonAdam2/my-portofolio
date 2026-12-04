@@ -35,6 +35,9 @@
   --chip: rgba(216, 169, 74, 0.1);
   //the light stage project screenshots sit on, matching the screenshots' own background
   --shot-bg: #f8f8f9;
+  //filled button hover, and gold text on tinted fills (the light theme darkens both for contrast)
+  --accent-hover: var(--gold-2);
+  --accent-on-tint: var(--gold);
 
   color-scheme: dark;
 }
@@ -52,6 +55,8 @@
   --gold-ink: #fff8f0;
   //darker gold for text and fills where the light theme's gold lacks contrast
   --gold-strong: color-mix(in srgb, #a4552e 86%, #000);
+  --accent-hover: var(--gold-strong);
+  --accent-on-tint: var(--gold-strong);
   --glow: rgba(164, 85, 46, 0.12);
   --chip: rgba(164, 85, 46, 0.08);
   //cards are close in tone to the background, a soft ink shadow lifts them off it

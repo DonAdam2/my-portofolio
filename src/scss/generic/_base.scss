@@ -174,13 +174,8 @@ main:focus,
 
   &:hover {
     transform: translateY(-2px);
-    background: var(--gold-2);
+    background: var(--accent-hover);
   }
-}
-
-//the light theme's lighter gold fails contrast under the button text, so its hover goes darker
-:root[data-theme='light'] .btn-primary:hover {
-  background: var(--gold-strong);
 }
 
 .btn-ghost {
@@ -188,6 +183,7 @@ main:focus,
   background: transparent;
 
   &:hover {
+    color: var(--accent-on-tint);
     background: var(--chip);
     transform: translateY(-2px);
   }
@@ -229,17 +225,6 @@ main:focus,
 :root[data-theme='light']
   :is(.card, .post, .track, .agents, .skill-group, .education-card, .featured, .stats, .contact) {
   box-shadow: var(--shadow-card);
-}
-
-//terracotta text needs a darker shade on the light theme's tinted hover fills to keep 4.5:1
-:root[data-theme='light'] {
-  .btn-ghost:hover,
-  .repos .chip,
-  .copy-email-button:hover,
-  .copy-email-button.copied,
-  .copy-email-button.failed {
-    color: var(--gold-strong);
-  }
 }
 
 //chips
