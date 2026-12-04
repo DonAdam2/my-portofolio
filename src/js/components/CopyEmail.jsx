@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 //components
 import Icon from '@/js/components/Icon';
 
@@ -11,14 +11,17 @@ const getCopyHint = () =>
     ? 'tap and hold to copy'
     : `press ${/Mac/.test(navigator.userAgent) ? '⌘C' : 'Ctrl+C'}`;
 
-// a long address wraps before its "@" or a "." instead of in the middle of a word
-const renderBreakableEmail = (email) =>
-  email.split(/(?=[@.])/).map((part, index) => (
-    <Fragment key={part}>
-      {index > 0 && <wbr />}
+// a long address wraps before its "@" instead of in the middle of a word; the two halves are
+// separate boxes rather than break hints, so text readers still see one unbroken address
+const renderBreakableEmail = (email) => {
+  const atIndex = email.indexOf('@');
+
+  return [email.slice(0, atIndex), email.slice(atIndex)].map((part) => (
+    <span className="copy-email-part" key={part}>
       {part}
-    </Fragment>
+    </span>
   ));
+};
 
 const copyText = async (text) => {
   try {

@@ -75,8 +75,13 @@
   font-size: var(--text-md);
 }
 
+.copy-email-part {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
 .copy-email-address {
-  overflow-wrap: break-word;
   color: var(--ink);
   font-weight: 500;
   user-select: all;
