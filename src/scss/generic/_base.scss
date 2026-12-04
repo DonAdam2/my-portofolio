@@ -144,6 +144,11 @@ svg {
   }
 }
 
+//the light theme's lighter gold fails contrast under the button text, so its hover goes darker
+:root[data-theme='light'] .btn-primary:hover {
+  background: color-mix(in srgb, var(--gold) 88%, #000);
+}
+
 .btn-ghost {
   color: var(--gold);
   background: transparent;

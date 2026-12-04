@@ -130,6 +130,11 @@
   border: 1px dashed var(--line);
   background: var(--bg-2);
 
+  //the gold dates need the lighter surface to pass contrast in the light theme
+  :root[data-theme='light'] & {
+    background: var(--surface);
+  }
+
   time {
     font-size: 12px;
     letter-spacing: 0.14em;
