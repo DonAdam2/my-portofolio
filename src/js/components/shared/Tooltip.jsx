@@ -101,13 +101,18 @@ const Tooltip = ({
       const wrapperRect = tooltipWrapperRef.current.getBoundingClientRect(),
         wrapperRef = tooltipWrapperRef.current,
         scrollableParent = getScrollParent(wrapperRef),
+        // a trigger inside a fixed or sticky parent stays put while the page scrolls,
+        // so its tooltip is positioned in viewport coordinates
+        triggerTop = isParentFixed
+          ? wrapperRect.top
+          : getElementOffset(tooltipWrapperRef.current).top,
         style = {
           left: 0,
           top: 0,
+          ...(isParentFixed ? { position: 'fixed' } : {}),
         },
         centeredHorizontalPosition = Math.max(space, wrapperRect.left + wrapperRect.width / 2),
-        centeredVerticalPosition =
-          getElementOffset(tooltipWrapperRef.current).top + wrapperRect.height / 2;
+        centeredVerticalPosition = triggerTop + wrapperRect.height / 2;
 
       let pos = position;
       //if position is top and no room for tooltip => change position to bottom
@@ -142,19 +147,14 @@ const Tooltip = ({
       newPosition.current = pos;
 
       if (pos === availableTooltipPositions.top) {
-        style.top = Math.max(
-          space,
-          getElementOffset(tooltipWrapperRef.current).top - (childrenHeight || 0) - space
-        );
+        style.top = Math.max(space, triggerTop - (childrenHeight || 0) - space);
         style.left = centeredHorizontalPosition;
       } else if (pos === availableTooltipPositions.right) {
         style.top = centeredVerticalPosition;
         style.left = Math.max(space, wrapperRect.right + space);
       } else if (pos === availableTooltipPositions.bottom) {
         style.top =
-          getElementOffset(tooltipWrapperRef.current).top +
-          wrapperRect.height +
-          (isDisplayTooltipIndicator ? space : space / 2);
+          triggerTop + wrapperRect.height + (isDisplayTooltipIndicator ? space : space / 2);
         style.left = centeredHorizontalPosition;
       } else if (pos === availableTooltipPositions.left) {
         style.top = centeredVerticalPosition;

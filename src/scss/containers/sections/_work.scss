@@ -73,6 +73,11 @@
   background: transparent;
   color: var(--muted);
 
+  &:hover {
+    border-color: var(--gold);
+    color: var(--ink);
+  }
+
   &[aria-pressed='true'] {
     background: var(--gold);
     color: var(--gold-ink);

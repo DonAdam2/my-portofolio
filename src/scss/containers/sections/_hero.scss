@@ -197,3 +197,12 @@
     font-size: 2.25rem;
   }
 }
+
+//with enlarged text on the smallest phones, the role line may wrap rather than spill
+@media (max-width: vars.$mobile-small) {
+  .role-target,
+  .target-role {
+    white-space: normal;
+    min-width: 0;
+  }
+}

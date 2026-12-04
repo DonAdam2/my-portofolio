@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 //constants
-import { scrollToSection } from '@/js/constants/helpers';
+import { focusSection, scrollToSection } from '@/js/constants/helpers';
 //custom hooks
 import usePauseOffscreenAnimations from '@/js/customHooks/UsePauseOffscreenAnimations';
 //components
@@ -33,8 +33,13 @@ const HomePage = ({ sectionId }) => {
     const scrollToHistoryEntry = () => {
       const hashId = decodeURIComponent(window.location.hash.slice(1));
 
-      if (hashId) scrollToSection(hashId);
-      else window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (hashId) {
+        scrollToSection(hashId);
+        focusSection(hashId);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        focusSection('main');
+      }
     };
 
     window.addEventListener('popstate', scrollToHistoryEntry);

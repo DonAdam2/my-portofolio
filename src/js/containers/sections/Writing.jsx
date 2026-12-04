@@ -30,8 +30,15 @@ const Writing = () => (
             </h3>
             <p>{description}</p>
             <div className="post-links">
-              {links.map(({ label, href }) => (
-                <a key={href} href={href} target="_blank" rel="noopener noreferrer">
+              {links.map(({ label, href }, index) => (
+                <a
+                  key={href}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  // the title already links to the article, keyboards and screen readers get it once
+                  {...(index === 0 ? { tabIndex: -1, 'aria-hidden': true } : {})}
+                >
                   {label} <Icon name="external" />
                   <span className="visually-hidden"> (opens in new tab)</span>
                 </a>

@@ -9,7 +9,8 @@
   overflow: hidden;
 
   @media (max-width: vars.$tablet) {
-    grid-template-columns: repeat(2, 1fr);
+    //two columns, or one when enlarged text no longer fits
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
   }
 }
 
