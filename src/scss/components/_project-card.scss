@@ -28,7 +28,10 @@
     overflow: hidden;
     background: var(--shot-bg);
 
+    //the screenshot loads lazily, so it holds its final shape (720×430) from the start
     img {
+      height: 100%;
+      aspect-ratio: 720 / 430;
       max-height: 100%;
       min-height: 0;
       object-fit: contain;
@@ -38,6 +41,8 @@
 
   .shot-logo img {
     width: 100%;
+    height: auto;
+    aspect-ratio: 744 / 126;
     padding: 0 14px;
     //drops the logo image's own off-white background into the stage
     mix-blend-mode: multiply;
