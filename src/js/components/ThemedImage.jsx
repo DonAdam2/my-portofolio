@@ -12,6 +12,11 @@ const ThemedImage = ({ darkSrc, lightSrc, alt = '', className = '', loading, isP
         ? { loading, fetchPriority: isPriority ? 'high' : undefined }
         : { loading: 'lazy' };
 
+  // offline, only the first theme's files are cached: a switched theme shows those instead of a broken image
+  const showOtherThemeOnError = (fallbackSrc) => (e) => {
+    if (e.currentTarget.getAttribute('src') !== fallbackSrc) e.currentTarget.src = fallbackSrc;
+  };
+
   return (
     <>
       <img
@@ -20,6 +25,7 @@ const ThemedImage = ({ darkSrc, lightSrc, alt = '', className = '', loading, isP
         alt={alt}
         aria-hidden={!alt}
         decoding="async"
+        onError={showOtherThemeOnError(lightSrc)}
         {...getImageProps('dark')}
       />
       <img
@@ -28,6 +34,7 @@ const ThemedImage = ({ darkSrc, lightSrc, alt = '', className = '', loading, isP
         alt={alt}
         aria-hidden={!alt}
         decoding="async"
+        onError={showOtherThemeOnError(darkSrc)}
         {...getImageProps('light')}
       />
     </>
