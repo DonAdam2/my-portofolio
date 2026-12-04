@@ -207,7 +207,8 @@
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  border: 1px solid var(--line);
+  //a gold ring at rest, so collapsed roles read as openable before any hover
+  border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
   color: var(--gold);
   transition:
     transform 0.25s,

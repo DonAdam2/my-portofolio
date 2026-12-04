@@ -5,7 +5,8 @@ const SectionLink = ({ sectionId, onClick, children, ...rest }) => {
   const handleClick = (e) => {
     e.preventDefault();
     onClick?.(e);
-    window.history.replaceState(null, '', `#${sectionId}`);
+    // a history entry per jump, so the back button returns to where the visitor was
+    window.history.pushState(null, '', `#${sectionId}`);
     // wait a frame, so a menu that just closed no longer locks the page scroll
     requestAnimationFrame(() => {
       scrollToSection(sectionId);

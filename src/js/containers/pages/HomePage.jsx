@@ -29,6 +29,19 @@ const HomePage = ({ sectionId }) => {
     else if (hashId) scrollToSection(hashId);
   }, [sectionId]);
 
+  useEffect(() => {
+    const scrollToHistoryEntry = () => {
+      const hashId = decodeURIComponent(window.location.hash.slice(1));
+
+      if (hashId) scrollToSection(hashId);
+      else window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.addEventListener('popstate', scrollToHistoryEntry);
+
+    return () => window.removeEventListener('popstate', scrollToHistoryEntry);
+  }, []);
+
   return (
     <>
       <a className="skip-link" href="#main">

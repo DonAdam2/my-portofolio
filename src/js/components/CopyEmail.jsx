@@ -5,8 +5,11 @@ import Icon from '@/js/components/Icon';
 const CONFIRMATION_DURATION = 2500,
   FAILURE_DURATION = 6000;
 
-const COPY_SHORTCUT =
-  typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.userAgent) ? '⌘C' : 'Ctrl+C';
+// phones have no keyboard shortcut, they copy a selection from the long-press menu
+const getCopyHint = () =>
+  window.matchMedia('(pointer: coarse)').matches
+    ? 'tap and hold to copy'
+    : `press ${/Mac/.test(navigator.userAgent) ? '⌘C' : 'Ctrl+C'}`;
 
 const copyText = async (text) => {
   try {
@@ -62,12 +65,12 @@ const CopyEmail = ({ email }) => {
         {status === 'copied'
           ? 'Copied'
           : status === 'failed'
-            ? `Selected, press ${COPY_SHORTCUT}`
+            ? `Selected, ${getCopyHint()}`
             : 'Copy'}
       </button>
       <span className="visually-hidden" role="status" aria-live="polite">
         {status === 'copied' && 'Email address copied'}
-        {status === 'failed' && `Could not copy. The address is selected, press ${COPY_SHORTCUT}`}
+        {status === 'failed' && `Could not copy. The address is selected, ${getCopyHint()}`}
       </span>
     </div>
   );

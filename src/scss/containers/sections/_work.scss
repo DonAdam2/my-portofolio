@@ -12,11 +12,19 @@
   background: var(--surface);
   margin-bottom: 22px;
 
+  //the same light stage as the project cards, with a fixed shape so nothing shifts as it loads
   .shot {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1100 / 653;
     border-radius: var(--radius-sm);
-    background: radial-gradient(circle at 50% 40%, var(--glow), transparent 70%), var(--bg-2);
-    padding: 18px;
+    background: var(--shot-bg);
+    padding: 14px;
     border: 1px solid var(--line);
+
+    img {
+      border-radius: var(--radius-xs);
+    }
   }
 
   h3 {
@@ -96,4 +104,15 @@
 //the light palette has no contrast to spare for a faded count
 :root[data-theme='light'] .filter-count {
   opacity: 1;
+}
+
+//the filters and the grid read as one block, apart from the featured project they don't filter
+.project-browser {
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+:root:not([data-theme='light']) .featured .shot {
+  filter: brightness(0.9);
 }

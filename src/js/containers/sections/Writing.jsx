@@ -17,17 +17,21 @@ const Writing = () => (
         {articles.map(({ date, title, description, links }) => (
           <Reveal as="article" className="post" key={title}>
             <time>{date}</time>
-            <h3>{title}</h3>
+            <h3>
+              <a
+                className="post-title-link"
+                href={links[0].href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {title}
+                <span className="visually-hidden"> (opens in new tab)</span>
+              </a>
+            </h3>
             <p>{description}</p>
             <div className="post-links">
-              {links.map(({ label, href }, index) => (
-                <a
-                  key={href}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={index === 0 ? 'post-main-link' : undefined}
-                >
+              {links.map(({ label, href }) => (
+                <a key={href} href={href} target="_blank" rel="noopener noreferrer">
                   {label} <Icon name="external" />
                   <span className="visually-hidden"> (opens in new tab)</span>
                 </a>

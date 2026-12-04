@@ -111,28 +111,28 @@
   }
 }
 
-//the first link (the article) covers the whole card, the other links stay clickable above it
-.post-links a.post-main-link {
-  position: static;
+//the title links to the article and covers the whole card; the other links stay clickable above it
+.post-title-link {
+  color: inherit;
+  text-decoration: none;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 }
 
-.post-main-link::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-}
-
-.post-links a:not(.post-main-link) {
+.post-links a {
   z-index: 1;
 }
 
-.post:has(.post-main-link:focus-visible) {
+.post:has(.post-title-link:focus-visible) {
   border-color: var(--gold);
-}
-
-//the title stays selectable above the whole-card link
-.post h3 {
-  position: relative;
-  z-index: 1;
 }

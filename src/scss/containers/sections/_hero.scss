@@ -147,6 +147,11 @@
     }
   }
 
+  //centred pills that wrap keep their text left-aligned next to the dot
+  .status {
+    text-align: left;
+  }
+
   .hero-art {
     order: -1;
     width: min(78vw, 380px);

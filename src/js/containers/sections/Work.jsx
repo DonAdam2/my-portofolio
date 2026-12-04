@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 //constants
 import { featuredProject, projectFilters, projects } from '@/js/constants/constants';
+import { scrollToSection } from '@/js/constants/helpers';
 //components
 import SectionHeading from '@/js/components/SectionHeading';
 import Reveal from '@/js/components/shared/Reveal';
@@ -24,7 +25,22 @@ const Work = () => {
   const [activeFilter, setActiveFilter] = useState(ALL_PROJECTS),
     visibleTitles = projects
       .filter(({ tags }) => activeFilter === ALL_PROJECTS || tags.includes(activeFilter))
-      .map(({ title }) => title);
+      .map(({ title }) => title),
+    projectBrowserRef = useRef(null),
+    isFirstRenderRef = useRef(true);
+
+  // after a filter change, bring the results into view when they start below the screen
+  useEffect(() => {
+    if (isFirstRenderRef.current) {
+      isFirstRenderRef.current = false;
+      return;
+    }
+
+    const grid = projectBrowserRef.current?.querySelector('.grid-work');
+    if (grid && grid.getBoundingClientRect().top > window.innerHeight * 0.6) {
+      scrollToSection('project-list');
+    }
+  }, [activeFilter]);
 
   return (
     <section className="block" id="work">
@@ -53,31 +69,33 @@ const Work = () => {
             <Chips items={featuredProject.chips} />
           </div>
         </Reveal>
-        <Reveal className="filters" role="group" aria-label="Filter projects">
-          {projectFilters.map(({ id, label }) => (
-            <button
-              key={id}
-              type="button"
-              className="filter"
-              aria-pressed={activeFilter === id}
-              onClick={() => setActiveFilter(id)}
-            >
-              {label} <span className="filter-count">{getProjectCount(id)}</span>
-            </button>
-          ))}
-        </Reveal>
-        <p className="visually-hidden" role="status" aria-live="polite">
-          {`Showing ${visibleTitles.length} projects`}
-        </p>
-        <div className="grid-work">
-          {projects.map((project) => (
-            <ProjectCard
-              key={project.title}
-              project={project}
-              isHidden={!visibleTitles.includes(project.title)}
-              isRowEnd={visibleTitles.length % 3 === 1 && project.title === visibleTitles.at(-1)}
-            />
-          ))}
+        <div className="project-browser" id="project-list" ref={projectBrowserRef}>
+          <Reveal className="filters" role="group" aria-label="Filter projects">
+            {projectFilters.map(({ id, label }) => (
+              <button
+                key={id}
+                type="button"
+                className="filter"
+                aria-pressed={activeFilter === id}
+                onClick={() => setActiveFilter(id)}
+              >
+                {label} <span className="filter-count">{getProjectCount(id)}</span>
+              </button>
+            ))}
+          </Reveal>
+          <p className="visually-hidden" role="status" aria-live="polite">
+            {`Showing ${visibleTitles.length} projects`}
+          </p>
+          <div className="grid-work">
+            {projects.map((project) => (
+              <ProjectCard
+                key={project.title}
+                project={project}
+                isHidden={!visibleTitles.includes(project.title)}
+                isRowEnd={visibleTitles.length % 3 === 1 && project.title === visibleTitles.at(-1)}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </section>
