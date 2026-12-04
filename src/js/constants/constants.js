@@ -1,5 +1,7 @@
 //images
 import signItImage from '@/public/assets/images/projects/signIt.webp';
+import signItImageMedium from '@/public/assets/images/projects/signIt-720.webp';
+import signItImageSmall from '@/public/assets/images/projects/signIt-360.webp';
 import tammSellerImage from '@/public/assets/images/projects/tamm-seller.webp';
 import tammSellerImageSmall from '@/public/assets/images/projects/tamm-seller-360.webp';
 import tammWmsImage from '@/public/assets/images/projects/tamm-wms.webp';
@@ -135,6 +137,8 @@ export const featuredProject = {
   title: 'Signit',
   meta: 'E-signature and contract platform used across Saudi Arabia · Lead Frontend Engineer',
   image: signItImage,
+  imageMedium: signItImageMedium,
+  imageSmall: signItImageSmall,
   imageAlt: 'Signit e-signature platform on desktop, laptop, tablet and phone',
   items: [
     'Lead a team of seven frontend engineers delivering features in React and TypeScript.',

@@ -9,7 +9,9 @@ import LazyImage from '@/js/components/shared/LazyImage';
 import ProjectCard from '@/js/components/ProjectCard';
 import Chips from '@/js/components/Chips';
 
-const ALL_PROJECTS = 'all';
+const ALL_PROJECTS = 'all',
+  // rendered width of the featured screenshot: the card's width below desktop, its image column above
+  FEATURED_IMAGE_SIZES = '(max-width: 960px) calc(100vw - 108px), 500px';
 
 // the date range ends the featured label and never breaks across lines
 const featuredLabelSeparatorIndex = featuredProject.eyebrow.lastIndexOf('· ') + 2,
@@ -53,7 +55,12 @@ const Work = () => {
         />
         <Reveal as="article" className="featured">
           <div className="shot">
-            <LazyImage src={featuredProject.image} alt={featuredProject.imageAlt} />
+            <LazyImage
+              src={featuredProject.image}
+              srcSet={`${featuredProject.imageSmall} 360w, ${featuredProject.imageMedium} 720w, ${featuredProject.image} 1100w`}
+              sizes={FEATURED_IMAGE_SIZES}
+              alt={featuredProject.imageAlt}
+            />
           </div>
           <div>
             <span className="eyebrow">
