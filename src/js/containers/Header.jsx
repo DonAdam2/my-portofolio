@@ -31,9 +31,10 @@ const Header = () => {
       return;
     }
 
-    const url = activeId ? `/#${activeId}` : '/';
+    const { pathname, search, hash } = window.location,
+      url = `/${search}${activeId ? `#${activeId}` : ''}`;
 
-    if (`${window.location.pathname}${window.location.hash}` !== url)
+    if (`${pathname}${search}${hash}` !== url)
       window.history.replaceState(window.history.state, '', url);
   }, [activeId]);
 

@@ -10,6 +10,8 @@ import ProjectCard from '@/js/components/ProjectCard';
 import Chips from '@/js/components/Chips';
 
 const ALL_PROJECTS = 'all',
+  // the chosen filter is kept in the address (?work=realtime), so a refresh or a shared link keeps it
+  FILTER_PARAM = 'work',
   // rendered width of the featured screenshot: the card's width below desktop, its image column above
   FEATURED_IMAGE_SIZES = '(max-width: 960px) calc(100vw - 108px), 500px';
 
@@ -23,8 +25,23 @@ const getProjectCount = (filterId) =>
     ? projects.length
     : projects.filter(({ tags }) => tags.includes(filterId)).length;
 
+const getFilterFromUrl = () => {
+  const filterId = new URLSearchParams(window.location.search).get(FILTER_PARAM);
+
+  return projectFilters.some(({ id }) => id === filterId) ? filterId : ALL_PROJECTS;
+};
+
+const saveFilterInUrl = (filterId) => {
+  const url = new URL(window.location.href);
+
+  if (filterId === ALL_PROJECTS) url.searchParams.delete(FILTER_PARAM);
+  else url.searchParams.set(FILTER_PARAM, filterId);
+
+  window.history.replaceState(window.history.state, '', url);
+};
+
 const Work = () => {
-  const [activeFilter, setActiveFilter] = useState(ALL_PROJECTS),
+  const [activeFilter, setActiveFilter] = useState(getFilterFromUrl),
     visibleTitles = projects
       .filter(({ tags }) => activeFilter === ALL_PROJECTS || tags.includes(activeFilter))
       .map(({ title }) => title),
@@ -38,6 +55,8 @@ const Work = () => {
       isFirstRenderRef.current = false;
       return;
     }
+
+    saveFilterInUrl(activeFilter);
 
     const grid = projectBrowserRef.current?.querySelector('.grid-work');
     if (grid && grid.getBoundingClientRect().top > window.innerHeight * 0.6) {
