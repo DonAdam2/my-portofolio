@@ -190,8 +190,6 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 6px 16px;
-  //keeps the dates near their titles on wide screens
-  max-width: 720px;
 }
 
 .more-wrap {
@@ -251,15 +249,9 @@ details[open] .more-hint {
   }
 }
 
-//touch screens have no hover, so the hint stays visible beside the chevron
-@media (hover: none) {
+//the first collapsed role always says it opens (on every screen), so the titles below stay on one line
+.job.current + .job {
   .more-hint {
-    display: none;
-  }
-
-  //shown once, on the first collapsed role, so the titles below stay on one line
-  .job.current + .job .more-hint {
-    display: inline;
     position: static;
     margin-left: 8px;
     opacity: 1;
@@ -268,6 +260,17 @@ details[open] .more-hint {
 
   .more-wrap {
     white-space: nowrap;
+  }
+}
+
+//touch screens have no hover, so only that first hint shows
+@media (hover: none) {
+  .more-hint {
+    display: none;
+  }
+
+  .job.current + .job .more-hint {
+    display: inline;
   }
 }
 
