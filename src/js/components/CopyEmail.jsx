@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 //components
 import Icon from '@/js/components/Icon';
 
@@ -10,6 +10,15 @@ const getCopyHint = () =>
   window.matchMedia('(pointer: coarse)').matches
     ? 'tap and hold to copy'
     : `press ${/Mac/.test(navigator.userAgent) ? '⌘C' : 'Ctrl+C'}`;
+
+// a long address wraps before its "@" or a "." instead of in the middle of a word
+const renderBreakableEmail = (email) =>
+  email.split(/(?=[@.])/).map((part, index) => (
+    <Fragment key={part}>
+      {index > 0 && <wbr />}
+      {part}
+    </Fragment>
+  ));
 
 const copyText = async (text) => {
   try {
@@ -54,7 +63,7 @@ const CopyEmail = ({ email }) => {
   return (
     <div className="copy-email">
       <span className="copy-email-address" ref={addressRef}>
-        {email}
+        {renderBreakableEmail(email)}
       </span>
       <button
         type="button"
