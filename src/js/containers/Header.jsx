@@ -20,7 +20,8 @@ const Header = () => {
 
   const closeMenu = () => setIsMenuOpen(false);
 
-  useLockScroll({ immediate: isMenuOpen });
+  // lock <html>, the element that scrolls: locking <body> would detach the sticky header
+  useLockScroll({ targetElement: document.documentElement, immediate: isMenuOpen });
   useClickAway(wrapperRef, closeMenu);
 
   useEffect(() => {
