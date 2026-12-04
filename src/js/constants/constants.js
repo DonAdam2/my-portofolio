@@ -351,11 +351,9 @@ export const jobs = [
     time: 'May 2022 – Present',
     isCurrent: true,
     items: [
-      'Lead a team of seven frontend engineers delivering scalable, user-centric features in React and TypeScript.',
-      'Integrated custom LLMs for document extraction, chat with documents and compliant document generation.',
       'Authored Claude skills and commands that document our architecture and conventions for AI-assisted development.',
       'Migrated the frontend to shadcn/ui and Tailwind; architect the Signit UI library and a Rollup NPM boilerplate.',
-      'Built a Cube.js report builder; set up Git workflows; Cypress end-to-end testing.',
+      'Set up Git workflows and Cypress end-to-end testing.',
     ],
   },
   {
