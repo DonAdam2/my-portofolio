@@ -1,7 +1,7 @@
 import { clientsClaim } from 'workbox-core';
 import { createHandlerBoundToURL, precacheAndRoute } from 'workbox-precaching';
 import { registerRoute } from 'workbox-routing';
-import { StaleWhileRevalidate, CacheFirst } from 'workbox-strategies';
+import { CacheFirst } from 'workbox-strategies';
 import { CacheableResponsePlugin } from 'workbox-cacheable-response';
 import { ExpirationPlugin } from 'workbox-expiration';
 
@@ -19,8 +19,7 @@ variable isn't present, injectManifest will throw an error.*/
 precacheAndRoute(self.__WB_MANIFEST);
 
 //shared variables
-const maxAgeOneMonth = 60 * 60 * 24 * 30,
-  maxAgeOneYear = 60 * 60 * 24 * 365;
+const maxAgeOneMonth = 60 * 60 * 24 * 30;
 
 /************** redirect routes to index.html **************/
 // Set up App Shell-style routing, so that all navigation requests
@@ -49,44 +48,6 @@ registerRoute(
     return true;
   },
   createHandlerBoundToURL(`${self.location.origin}/index.html`)
-);
-
-/************** cache google fonts **************/
-const sheetCacheName = 'google-fonts-stylesheets',
-  fontCacheName = 'google-fonts-webfonts',
-  maxEntries = 30;
-
-//cache google fonts with stale-while-revalidate strategy
-/*stale-while-revalidate => means serve content from the cache
-if present, and do (always) a new API to update the cache
-for the next time (which means having up-to-date resources at the maximum speed)*/
-registerRoute(
-  ({ url }) => url.origin === 'https://fonts.googleapis.com',
-  new StaleWhileRevalidate({
-    cacheName: sheetCacheName,
-  })
-);
-
-// Cache the underlying font files with a cache-first strategy for 1 year.
-/*cache-first => means serve the content from the cache if present.
- Make an API only if the required content is not present in the cache,
- or cached content has expired. */
-registerRoute(
-  ({ url }) => url.origin === 'https://fonts.gstatic.com',
-  new CacheFirst({
-    cacheName: fontCacheName,
-    plugins: [
-      //cache successful responses only
-      new CacheableResponsePlugin({
-        statuses: [0, 200],
-      }),
-      //set expiration date and maximum number of entries to cache
-      new ExpirationPlugin({
-        maxAgeSeconds: maxAgeOneYear,
-        maxEntries,
-      }),
-    ],
-  })
 );
 
 /************** cache images **************/

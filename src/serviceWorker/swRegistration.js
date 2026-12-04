@@ -1,9 +1,8 @@
 import { Workbox } from 'workbox-window';
 
-const CACHEABLE_ASSET =
-  /\.(webp|svg|png|jpe?g|gif|ico|woff2?)(\?|$)|^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
+const CACHEABLE_ASSET = /\.(webp|svg|png|jpe?g|gif|ico)(\?|$)/;
 
-// the first visit loads images and fonts before the service worker controls the page,
+// the first visit loads images before the service worker controls the page,
 // so ask it to cache them, or the page would only work offline from the second visit
 const cacheLoadedAssets = (wb) =>
   wb.messageSW({
