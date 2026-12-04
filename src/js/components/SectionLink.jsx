@@ -1,5 +1,5 @@
 //constants
-import { scrollToSection } from '@/js/constants/helpers';
+import { focusSection, scrollToSection } from '@/js/constants/helpers';
 
 const SectionLink = ({ sectionId, onClick, children, ...rest }) => {
   const handleClick = (e) => {
@@ -7,7 +7,10 @@ const SectionLink = ({ sectionId, onClick, children, ...rest }) => {
     onClick?.(e);
     window.history.replaceState(null, '', `#${sectionId}`);
     // wait a frame, so a menu that just closed no longer locks the page scroll
-    requestAnimationFrame(() => scrollToSection(sectionId));
+    requestAnimationFrame(() => {
+      scrollToSection(sectionId);
+      focusSection(sectionId);
+    });
   };
 
   return (

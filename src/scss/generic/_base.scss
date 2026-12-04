@@ -106,7 +106,8 @@ svg {
   }
 }
 
-main:focus {
+main:focus,
+[tabindex='-1']:focus {
   outline: none;
 }
 
@@ -226,6 +227,16 @@ main:focus {
   box-shadow:
     0 1px 2px rgba(42, 33, 26, 0.05),
     0 10px 28px rgba(42, 33, 26, 0.06);
+}
+
+//terracotta text needs a darker shade on the light theme's tinted hover fills to keep 4.5:1
+:root[data-theme='light'] {
+  .btn-ghost:hover,
+  .repos .chip:hover,
+  .copy-email-button:hover,
+  .copy-email-button.copied {
+    color: color-mix(in srgb, var(--gold) 85%, #000);
+  }
 }
 
 //chips

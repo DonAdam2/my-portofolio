@@ -17,7 +17,8 @@ const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false),
     activeId = useScrollSpy(sectionIds),
     isScrolled = useScrolled(),
-    wrapperRef = useRef(null);
+    wrapperRef = useRef(null),
+    menuButtonRef = useRef(null);
 
   const closeMenu = () => setIsMenuOpen(false);
 
@@ -28,7 +29,11 @@ const Header = () => {
   useEffect(() => {
     if (!isMenuOpen) return;
 
-    const closeOnEscape = (e) => e.key === 'Escape' && setIsMenuOpen(false);
+    const closeOnEscape = (e) => {
+      if (e.key !== 'Escape') return;
+      setIsMenuOpen(false);
+      menuButtonRef.current?.focus();
+    };
     document.addEventListener('keydown', closeOnEscape);
 
     return () => document.removeEventListener('keydown', closeOnEscape);
@@ -67,6 +72,7 @@ const Header = () => {
           <ThemeToggle />
           <button
             type="button"
+            ref={menuButtonRef}
             className="icon-button menu-button"
             aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={isMenuOpen}

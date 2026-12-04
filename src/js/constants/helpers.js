@@ -47,6 +47,16 @@ const getScrollTarget = (element) =>
   window.scrollY -
   parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop || 0);
 
+// moves keyboard focus to a section the user navigated to, without scrolling a second time
+export const focusSection = (id) => {
+  const element = document.getElementById(id);
+
+  if (!element) return;
+
+  if (!element.hasAttribute('tabindex')) element.setAttribute('tabindex', '-1');
+  element.focus({ preventScroll: true });
+};
+
 export const scrollToSection = (id, isAnimated = true) => {
   const element = document.getElementById(id);
 

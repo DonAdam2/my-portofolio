@@ -149,6 +149,10 @@
     background: var(--bg);
     border-bottom: 1px solid var(--line);
     padding: 10px 24px 22px;
+    //short screens (landscape phones, zoomed text) scroll inside the menu, the page stays locked
+    max-height: calc(100dvh - #{vars.$header-height});
+    overflow-y: auto;
+    overscroll-behavior: contain;
     opacity: 0;
     visibility: hidden;
     transform: translateY(-12px);
