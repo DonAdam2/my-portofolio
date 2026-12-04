@@ -1,7 +1,12 @@
 import { useEffect, useState } from 'react';
 
-// returns the id of the last section whose top passed the middle of the viewport (none above
-// the first section, so nothing is active on the hero) and the last one at the bottom of the page
+// how many pixels of an element's box are inside the viewport
+const getVisibleHeight = (top, bottom) =>
+  Math.max(0, Math.min(bottom, window.innerHeight) - Math.max(top, 0));
+
+// returns the id of the section that fills most of the viewport, none while the content above
+// the first section (the hero) fills more of it, and the last one at the bottom of the page;
+// a section reaches down to the next one, so a section without a link counts as the one above
 const useScrollSpy = (sectionIds) => {
   const [activeId, setActiveId] = useState(null);
 
@@ -9,20 +14,35 @@ const useScrollSpy = (sectionIds) => {
     let frame = null;
 
     const updateActiveId = () => {
-      const middle = window.innerHeight / 2,
-        isAtBottom =
-          window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      const isAtBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
 
       if (isAtBottom) {
         setActiveId(sectionIds[sectionIds.length - 1]);
         return;
       }
 
-      const passedIds = sectionIds.filter(
-        (id) => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= middle
+      const sections = sectionIds
+          .map((id) => ({ id, rect: document.getElementById(id)?.getBoundingClientRect() }))
+          .filter(({ rect }) => rect),
+        introVisibleHeight = sections.length
+          ? getVisibleHeight(-Infinity, sections[0].rect.top)
+          : 0;
+
+      const { id: mostVisibleId, visibleHeight } = sections.reduce(
+        (best, { id, rect }, index) => {
+          const sectionVisibleHeight = getVisibleHeight(
+            rect.top,
+            sections[index + 1]?.rect.top ?? rect.bottom
+          );
+          return sectionVisibleHeight > best.visibleHeight
+            ? { id, visibleHeight: sectionVisibleHeight }
+            : best;
+        },
+        { id: null, visibleHeight: 0 }
       );
 
-      setActiveId(passedIds.length ? passedIds[passedIds.length - 1] : null);
+      setActiveId(visibleHeight > introVisibleHeight ? mostVisibleId : null);
     };
 
     const handleScroll = () => {
