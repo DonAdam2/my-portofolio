@@ -268,14 +268,22 @@ main:focus,
     opacity: 1;
     transform: none;
   }
+
+  //keyboard focus can reach a section before it reveals: show it at once, so the focus ring is clear
+  &:focus-within {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  //no movement, but colour and opacity changes still fade gently
   *,
   *::before,
   *::after {
     animation: none !important;
-    transition: none !important;
+    transition-property: opacity, color, background-color, border-color !important;
   }
 
   .reveal {
