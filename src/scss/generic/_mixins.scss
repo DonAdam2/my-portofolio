@@ -1,0 +1,12 @@
+//grows a control's tap area to 44px high without changing how it looks
+@mixin touch-target {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 44px;
+    transform: translateY(-50%);
+  }
+}

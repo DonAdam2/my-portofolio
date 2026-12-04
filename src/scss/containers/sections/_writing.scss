@@ -1,3 +1,4 @@
+@use '../../generic/mixins';
 @use '../../generic/variables' as vars;
 
 .posts {
@@ -60,6 +61,7 @@
   font-weight: 600;
 
   a {
+    @include mixins.touch-target;
     color: var(--gold);
     display: inline-flex;
     align-items: center;
@@ -87,6 +89,7 @@
   font-size: 14px;
 
   .chip {
+    @include mixins.touch-target;
     display: inline-flex;
     align-items: center;
     gap: 6px;
