@@ -29,6 +29,10 @@ const Experience = () => (
                     <span className="more" aria-hidden="true">
                       ▾
                     </span>
+                    <span className="more-hint" aria-hidden="true">
+                      <span className="when-closed">Show details</span>
+                      <span className="when-open">Hide details</span>
+                    </span>
                   </h3>
                   <div className="where">{where}</div>
                 </div>

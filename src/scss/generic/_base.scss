@@ -1,6 +1,7 @@
 @use 'variables' as vars;
 
 html {
+  interpolate-size: allow-keywords;
   scroll-behavior: smooth;
   scroll-padding-top: vars.$header-height + 12px;
 }
