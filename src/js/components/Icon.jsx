@@ -23,6 +23,7 @@ const icons = {
     content: <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />,
   },
   arrow: { props: STROKE_PROPS, content: <path d="M5 12h14M13 6l6 6-6 6" /> },
+  chevron: { props: STROKE_PROPS, content: <path d="m6 9 6 6 6-6" /> },
   external: { props: STROKE_PROPS, content: <path d="M7 17 17 7M8 7h9v9" /> },
   copy: {
     props: STROKE_PROPS,

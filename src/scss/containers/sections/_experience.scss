@@ -163,18 +163,14 @@
     }
 
     .more {
-      transform: translateY(2px);
+      border-color: var(--gold);
+      background: var(--chip);
     }
 
     .more-hint {
       opacity: 1;
-      transform: none;
+      transform: translateY(-50%);
     }
-  }
-
-  details[open] summary:hover .more,
-  details[open] summary:focus-visible .more {
-    transform: rotate(180deg) translateY(2px);
   }
 
   summary:focus-visible {
@@ -187,16 +183,56 @@
   }
 }
 
+.job-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+  //keeps the dates near their titles on wide screens
+  max-width: 860px;
+}
+
+.more-wrap {
+  position: relative;
+  display: inline-block;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.more {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  color: var(--gold);
+  transition:
+    transform 0.25s,
+    border-color 0.2s,
+    background 0.2s;
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+//takes no space until it shows, so long titles don't wrap around an invisible hint
 .more-hint {
-  margin-left: 10px;
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  white-space: nowrap;
   font: 500 12.5px var(--font-body);
   color: var(--muted);
   opacity: 0;
-  transform: translateX(-4px);
+  transform: translate(-4px, -50%);
   transition:
     opacity 0.2s,
     transform 0.2s;
-  vertical-align: middle;
+  pointer-events: none;
 
   .when-open {
     display: none;
@@ -213,18 +249,17 @@ details[open] .more-hint {
   }
 }
 
-.job-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 6px 16px;
-}
+//touch screens have no hover, so the hint stays visible under the title
+@media (hover: none) {
+  .more-hint {
+    position: static;
+    display: block;
+    margin-top: 2px;
+    opacity: 1;
+    transform: none;
+  }
 
-.more {
-  display: inline-block;
-  transition: transform 0.25s;
-  color: var(--gold);
-  margin-left: 6px;
-  font-size: 12px;
+  .more-wrap {
+    display: inline;
+  }
 }

@@ -3,6 +3,7 @@ import { jobs } from '@/js/constants/constants';
 //components
 import SectionHeading from '@/js/components/SectionHeading';
 import Reveal from '@/js/components/shared/Reveal';
+import Icon from '@/js/components/Icon';
 
 const Experience = () => (
   <section className="block" id="experience">
@@ -26,12 +27,14 @@ const Experience = () => (
                 <div>
                   <h3>
                     {title}{' '}
-                    <span className="more" aria-hidden="true">
-                      ▾
-                    </span>
-                    <span className="more-hint" aria-hidden="true">
-                      <span className="when-closed">Show details</span>
-                      <span className="when-open">Hide details</span>
+                    <span className="more-wrap" aria-hidden="true">
+                      <span className="more">
+                        <Icon name="chevron" />
+                      </span>
+                      <span className="more-hint">
+                        <span className="when-closed">Show details</span>
+                        <span className="when-open">Hide details</span>
+                      </span>
                     </span>
                   </h3>
                   <div className="where">{where}</div>
