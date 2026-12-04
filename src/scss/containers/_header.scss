@@ -190,3 +190,13 @@
     }
   }
 }
+
+@media (max-width: vars.$mobile-small) {
+  .header-bar {
+    gap: 12px;
+  }
+
+  .logo {
+    white-space: nowrap;
+  }
+}

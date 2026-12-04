@@ -91,7 +91,7 @@
   }
 
   //phones: thumbnail beside the text, so the long list of projects takes less scrolling
-  @media (max-width: vars.$mobile) {
+  @media (min-width: #{vars.$mobile-small + 1}) and (max-width: vars.$mobile) {
     display: grid;
     grid-template-columns: 112px minmax(0, 1fr);
 
@@ -123,6 +123,18 @@
 
     .chips {
       gap: 6px;
+    }
+  }
+
+  //the smallest phones are too narrow for text beside a thumbnail, so the stacked card gets a shorter image
+  @media (max-width: vars.$mobile-small) {
+    .shot {
+      aspect-ratio: 16 / 9;
+      padding: 12px;
+    }
+
+    .body {
+      padding: 16px;
     }
   }
 }
