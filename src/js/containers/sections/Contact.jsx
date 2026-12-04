@@ -7,6 +7,7 @@ import { CV_URL, EMAIL, LINKEDIN_URL } from '@/js/constants/constants';
 import Reveal from '@/js/components/shared/Reveal';
 import ThemedImage from '@/js/components/ThemedImage';
 import Icon from '@/js/components/Icon';
+import CopyEmail from '@/js/components/CopyEmail';
 
 const Contact = () => (
   <section className="block" id="contact">
@@ -35,11 +36,13 @@ const Contact = () => (
             rel="noopener noreferrer"
           >
             <Icon name="linkedin" /> LinkedIn
+            <span className="visually-hidden"> (opens in new tab)</span>
           </a>
           <a className="btn btn-ghost" href={CV_URL} download>
             <Icon name="download" /> CV
           </a>
         </div>
+        <CopyEmail email={EMAIL} />
       </Reveal>
     </div>
   </section>

@@ -3,12 +3,13 @@
   padding: 70px 30px;
   border-radius: 24px;
   border: 1px solid var(--line);
-  background: radial-gradient(circle at 50% 0%, var(--glow), transparent 60%), var(--surface);
+  background: var(--surface);
   position: relative;
   overflow: hidden;
 
   h2 {
     font-size: clamp(30px, 4vw, 48px);
+    line-height: 1.12;
     margin: 12px 0 14px;
   }
 
@@ -37,5 +38,50 @@
     right: -110px;
     top: auto;
     bottom: -140px;
+  }
+}
+
+.copy-email {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 12px;
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.copy-email-address {
+  color: var(--ink);
+  font-weight: 500;
+  user-select: all;
+}
+
+.copy-email-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--gold);
+  font: 600 14px var(--font-body);
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+
+  svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  &:hover,
+  &.copied {
+    border-color: var(--gold);
+    background: var(--chip);
   }
 }

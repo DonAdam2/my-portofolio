@@ -23,6 +23,16 @@ const icons = {
     content: <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />,
   },
   arrow: { props: STROKE_PROPS, content: <path d="M5 12h14M13 6l6 6-6 6" /> },
+  external: { props: STROKE_PROPS, content: <path d="M7 17 17 7M8 7h9v9" /> },
+  copy: {
+    props: STROKE_PROPS,
+    content: (
+      <>
+        <rect x="9" y="9" width="12" height="12" rx="2" />
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />
+      </>
+    ),
+  },
   download: { props: STROKE_PROPS, content: <path d="M12 4v12M6 12l6 6 6-6M5 21h14" /> },
   mail: {
     props: STROKE_PROPS,
@@ -128,7 +138,7 @@ const icons = {
   googlePlay: {
     props: FILL_PROPS,
     content: (
-      <path d="M4 3.5v17a1 1 0 0 0 1.5.9l14.5-8.5a1 1 0 0 0 0-1.8L5.5 2.6A1 1 0 0 0 4 3.5z" />
+      <path d="M22.02 13.3 18.1 15.52l-3.52-3.5 3.54-3.52 3.9 2.2a1.49 1.49 0 0 1 0 2.6zM1.34.92c-.07.17-.11.37-.11.57v21.02c0 .22.04.42.12.6L12.5 12 1.34.92zm12.2 10.07 3.26-3.24L3.45.2A1.47 1.47 0 0 0 2.5.02l11.04 10.97zm0 2.06-11 10.94c.3.04.61-.02.9-.19l13.33-7.54-3.23-3.21z" />
     ),
   },
 };
