@@ -38,6 +38,7 @@ const HomePage = ({ sectionId }) => {
 
       if (typeof state?.scrollY === 'number') {
         window.scrollTo({ top: state.scrollY, behavior: 'instant' });
+        focusSection('main');
       } else if (hashId) {
         scrollToSection(hashId, false);
         focusSection(hashId);

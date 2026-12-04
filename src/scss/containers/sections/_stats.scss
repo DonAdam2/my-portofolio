@@ -10,13 +10,9 @@
   background: var(--line);
   overflow: hidden;
 
+  //below desktop: two columns, or one when enlarged text no longer fits (never three)
   @media (max-width: vars.$tablet) {
-    //two columns, or one when enlarged text no longer fits
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  }
-
-  @media (max-width: vars.$mobile) {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(max(9rem, calc((100% - 1px) / 2)), 1fr));
   }
 }
 

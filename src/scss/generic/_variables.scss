@@ -2,6 +2,8 @@
 $mobile-small: 360px;
 $mobile: 600px;
 $tablet: 960px;
+//the same width in em, for layouts that must also follow the visitor's text size
+$tablet-em: 60em;
 $laptop: 1100px;
 
 //layout

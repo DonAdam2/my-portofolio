@@ -20,7 +20,6 @@
 //dark theme (default): black and gold
 :root {
   --bg: #15181c;
-  --bg-2: #1b1f24;
   --surface: #20252b;
   --surface-2: #262c33;
   --ink: #f3ede2;
@@ -40,7 +39,6 @@
 //light theme: cream, ink and terracotta
 :root[data-theme='light'] {
   --bg: #f4ece2;
-  --bg-2: #efe5d8;
   --surface: #fbf7f1;
   --surface-2: #f6efe5;
   --ink: #2a211a;
@@ -49,6 +47,8 @@
   --gold: #a4552e;
   --gold-2: #c0713f;
   --gold-ink: #fff8f0;
+  //darker gold for text and fills where the light theme's gold lacks contrast
+  --gold-strong: color-mix(in srgb, #a4552e 86%, #000);
   --glow: rgba(164, 85, 46, 0.12);
   --chip: rgba(164, 85, 46, 0.08);
 

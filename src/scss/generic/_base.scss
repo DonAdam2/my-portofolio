@@ -59,6 +59,7 @@ svg {
 }
 
 .display {
+  overflow-wrap: break-word;
   font-family: var(--font-display);
   letter-spacing: 0.02em;
 }
@@ -176,7 +177,7 @@ main:focus,
 
 //the light theme's lighter gold fails contrast under the button text, so its hover goes darker
 :root[data-theme='light'] .btn-primary:hover {
-  background: color-mix(in srgb, var(--gold) 88%, #000);
+  background: var(--gold-strong);
 }
 
 .btn-ghost {
@@ -236,7 +237,7 @@ main:focus,
   .copy-email-button:hover,
   .copy-email-button.copied,
   .copy-email-button.failed {
-    color: color-mix(in srgb, var(--gold) 85%, #000);
+    color: var(--gold-strong);
   }
 }
 

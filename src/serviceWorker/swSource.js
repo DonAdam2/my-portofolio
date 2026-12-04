@@ -93,7 +93,10 @@ registerRoute(
 const imagesMaxEntries = 60;
 
 registerRoute(
-  ({ request, url }) => url.origin === self.location.origin && request.destination === 'image',
+  // urls sent to cache by the page carry no destination, so images are also matched by extension
+  ({ request, url }) =>
+    url.origin === self.location.origin &&
+    (request.destination === 'image' || /\.(webp|svg|png|jpe?g|gif|ico)$/.test(url.pathname)),
   new CacheFirst({
     cacheName: 'images',
     plugins: [
