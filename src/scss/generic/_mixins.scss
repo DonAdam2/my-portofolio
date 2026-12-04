@@ -1,7 +1,7 @@
 @use 'sass:math';
 @use 'sass:string';
 
-//grows a control's tap area to 44px high without changing how it looks
+//grows a control's tap area to 44px high (46px, so rounding never leaves it short) without changing how it looks
 @mixin touch-target {
   position: relative;
 
@@ -9,7 +9,7 @@
     content: '';
     position: absolute;
     inset: 50% 0 auto;
-    height: 44px;
+    height: 46px;
     transform: translateY(-50%);
   }
 }
