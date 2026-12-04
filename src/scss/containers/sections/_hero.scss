@@ -103,15 +103,17 @@
     height: 100%;
     object-fit: contain;
     animation: spin 140s linear infinite;
-    filter: drop-shadow(0 20px 60px var(--glow));
   }
 
+  //the glow sits behind the art and stays still, so the spinning image needs no filter
+  //(a drop-shadow on it would be recomputed on every frame of the spin)
   &::after {
     content: '';
     position: absolute;
-    inset: 18%;
+    z-index: -1;
+    inset: -2% -2% -8%;
     border-radius: 50%;
-    background: radial-gradient(circle, var(--glow), transparent 70%);
+    background: radial-gradient(circle, var(--glow) 35%, transparent 68%);
   }
 }
 
