@@ -75,11 +75,11 @@
 .menu-button,
 .mobile-nav {
   display: none;
+}
 
-  //it only takes focus so taps on its padding keep focus inside; the links show their own ring
-  &:focus {
-    outline: none;
-  }
+//it only takes focus so taps on its padding keep focus inside; the links show their own ring
+.mobile-nav:focus {
+  outline: none;
 }
 
 //three lines that turn into a cross when the menu opens
