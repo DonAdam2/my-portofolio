@@ -12,7 +12,7 @@ const ThemeToggle = () => {
     <Tooltip
       position="bottom"
       isDisplayTooltipIndicator={false}
-      tooltipContent={isLight ? 'Light theme is on' : 'Dark theme is on'}
+      tooltipContent={isLight ? 'Switch to dark theme' : 'Switch to light theme'}
     >
       <button
         type="button"

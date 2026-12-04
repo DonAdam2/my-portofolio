@@ -26,6 +26,7 @@ const Work = () => {
     visibleTitles = projects
       .filter(({ tags }) => activeFilter === ALL_PROJECTS || tags.includes(activeFilter))
       .map(({ title }) => title),
+    activeFilterLabel = projectFilters.find(({ id }) => id === activeFilter).label.toLowerCase(),
     projectBrowserRef = useRef(null),
     isFirstRenderRef = useRef(true);
 
@@ -84,7 +85,9 @@ const Work = () => {
             ))}
           </Reveal>
           <p className="visually-hidden" role="status" aria-live="polite">
-            {`Showing ${visibleTitles.length} projects`}
+            {activeFilter === ALL_PROJECTS
+              ? `Showing all ${visibleTitles.length} projects`
+              : `Showing ${visibleTitles.length} ${activeFilterLabel} projects`}
           </p>
           <div className="grid-work">
             {projects.map((project) => (

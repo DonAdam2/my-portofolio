@@ -174,3 +174,26 @@
     display: none;
   }
 }
+
+//short phones: smaller art and tighter spacing, so both buttons stay on the first screen
+@media (max-width: vars.$mobile) and (max-height: 700px) {
+  .hero-art {
+    width: min(40vw, 200px);
+  }
+
+  .hero-grid {
+    gap: 24px;
+    padding-block-start: 20px;
+  }
+
+  .hero h1 {
+    margin: 14px 0 12px;
+  }
+}
+
+//the smallest phones fit the name on one line
+@media (max-width: vars.$mobile-small) {
+  .hero h1 {
+    font-size: 2.25rem;
+  }
+}

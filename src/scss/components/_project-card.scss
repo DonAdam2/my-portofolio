@@ -88,7 +88,7 @@
   //phones: thumbnail beside the text, so the long list of projects takes less scrolling
   @media (min-width: #{vars.$mobile-small + 1}) and (max-width: vars.$mobile) {
     display: grid;
-    grid-template-columns: 112px minmax(0, 1fr);
+    grid-template-columns: 38% minmax(0, 1fr);
 
     .shot {
       align-self: start;

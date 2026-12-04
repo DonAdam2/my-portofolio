@@ -52,7 +52,7 @@ const Writing = () => (
             aria-label={`${name}, ${stars} stars on GitHub (opens in new tab)`}
           >
             {name} <Icon name="star" />
-            {stars}
+            {stars} <Icon name="external" />
           </a>
         ))}
       </Reveal>

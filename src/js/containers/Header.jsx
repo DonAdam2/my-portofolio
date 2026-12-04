@@ -101,6 +101,11 @@ const Header = () => {
       >
         {renderLinks()}
       </nav>
+      <div
+        className={`menu-scrim ${isMenuOpen ? 'open' : ''}`}
+        aria-hidden="true"
+        onClick={closeMenu}
+      />
     </div>
   );
 };

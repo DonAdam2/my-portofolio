@@ -3,7 +3,8 @@
 .journey {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  //the move into AI is the point of the section, so becoming gets the larger column
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
   gap: 22px;
 
   @media (max-width: vars.$tablet) {
@@ -117,7 +118,7 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 24px;
-  margin-top: 18px;
+  margin-top: 6px;
   padding-top: 30px;
 
   //the gold line the milestones hang from, like the experience timeline
@@ -219,4 +220,17 @@
   .agents-chips {
     grid-column: 1 / -1;
   }
+}
+
+.agents-icon {
+  align-self: start;
+}
+
+.track:not(.next) li {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.track.next {
+  box-shadow: 0 18px 50px var(--glow);
 }

@@ -13,6 +13,7 @@ import ThemedImage from '@/js/components/ThemedImage';
 import Icon from '@/js/components/Icon';
 //custom hooks
 import useTouchScreenDetect from '@/js/customHooks/UseTouchScreenDetect';
+import useMediaQuery from '@/js/customHooks/UseMediaQuery';
 
 const TARGET_ROLE = 'AI Engineer';
 
@@ -21,7 +22,9 @@ const prefersReducedMotion =
 
 const Hero = () => {
   // touch screens can't hover for the icons' tooltips, so they get the labelled links
-  const isTouchScreen = useTouchScreenDetect();
+  const isTouchScreen = useTouchScreenDetect(),
+    // wide desktops have room to show what each icon is
+    isWideScreen = useMediaQuery('(min-width: 1100px)');
 
   return (
     <section className="hero" id="home">
@@ -70,7 +73,7 @@ const Hero = () => {
               Download CV <Icon name="download" />
             </a>
           </div>
-          <SocialLinks isLabelled={isTouchScreen} />
+          <SocialLinks isLabelled={isTouchScreen || isWideScreen} />
         </Reveal>
         <div className="hero-art" aria-hidden="true">
           <ThemedImage darkSrc={darkMandala} lightSrc={lightMandala} isPriority />

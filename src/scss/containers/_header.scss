@@ -213,3 +213,31 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+//dims the page under the open menu, so the panel reads as on top and tapping outside closes it
+.menu-scrim {
+  display: none;
+}
+
+@media (max-width: vars.$tablet) {
+  .menu-scrim {
+    display: block;
+    position: fixed;
+    inset: vars.$header-height 0 0;
+    z-index: 48;
+    background: color-mix(in srgb, var(--bg) 60%, transparent);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.3s ease,
+      visibility 0s linear 0.3s;
+
+    &.open {
+      opacity: 1;
+      visibility: visible;
+      transition:
+        opacity 0.3s ease,
+        visibility 0s;
+    }
+  }
+}

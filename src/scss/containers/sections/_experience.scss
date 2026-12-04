@@ -120,7 +120,7 @@
   }
 
   ul {
-    max-width: 860px;
+    max-width: 720px;
     margin: 12px 0 0;
     padding-left: 20px;
     color: var(--muted);
@@ -191,7 +191,7 @@
   justify-content: space-between;
   gap: 6px 16px;
   //keeps the dates near their titles on wide screens
-  max-width: 860px;
+  max-width: 720px;
 }
 
 .more-wrap {
@@ -251,18 +251,17 @@ details[open] .more-hint {
   }
 }
 
-//touch screens have no hover, so the hint stays visible under the title
+//touch screens have no hover, so the hint stays visible beside the chevron
 @media (hover: none) {
   .more-hint {
     position: static;
-    display: block;
-    margin-top: 2px;
+    margin-left: 8px;
     opacity: 1;
     transform: none;
   }
 
   .more-wrap {
-    display: inline;
+    white-space: nowrap;
   }
 }
 
