@@ -48,7 +48,7 @@ const Header = () => {
     const closeOnEscape = (e) => {
       if (e.key !== 'Escape') return;
       setIsMenuOpen(false);
-      menuButtonRef.current?.focus();
+      menuButtonRef.current?.focus({ preventScroll: true });
     };
     document.addEventListener('keydown', closeOnEscape);
 
@@ -125,7 +125,7 @@ const Header = () => {
         aria-hidden="true"
         onClick={() => {
           closeMenu();
-          menuButtonRef.current?.focus();
+          menuButtonRef.current?.focus({ preventScroll: true });
         }}
       />
     </div>
