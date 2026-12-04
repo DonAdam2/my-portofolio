@@ -25,8 +25,9 @@
   grid-template-columns: 1.1fr 0.9fr;
   align-items: center;
   gap: 40px;
-  min-height: calc(100vh - #{vars.$header-height});
-  padding: 48px 0 64px;
+  // leaves the top of the stats strip in view on a laptop screen
+  min-height: min(calc(100svh - #{vars.$header-height} - 110px), 760px);
+  padding-block: 40px 56px;
 }
 
 .status {
@@ -46,8 +47,8 @@
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #4fbf7a;
-    box-shadow: 0 0 0 4px rgba(79, 191, 122, 0.18);
+    background: var(--gold);
+    box-shadow: 0 0 0 4px var(--glow);
   }
 }
 
@@ -62,21 +63,17 @@
   }
 }
 
+//keeps the arrow on the same line as the role it points to
+.role-target {
+  white-space: nowrap;
+}
+
 //the typed role keeps its final width, so the line doesn't jump while it types
 .target-role {
   display: inline-block;
   min-width: 11ch;
-  white-space: nowrap;
   text-align: left;
-  background: linear-gradient(90deg, var(--gold), var(--gold-2));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-
-  .separator {
-    color: var(--gold);
-    -webkit-text-fill-color: var(--gold);
-  }
+  color: var(--gold);
 }
 
 .lead {
@@ -123,13 +120,14 @@
   text-transform: uppercase;
   color: var(--muted);
   text-decoration: none;
+  padding: 12px 16px;
 }
 
 @media (max-width: vars.$tablet) {
   .hero-grid {
     grid-template-columns: 1fr;
     min-height: auto;
-    padding-top: 32px;
+    padding-block-start: 32px;
     text-align: center;
   }
 
@@ -149,6 +147,11 @@
     order: -1;
     width: min(78vw, 380px);
     margin: 0 auto;
+
+    //small enough for the name, role and both buttons to fit on a phone's first screen
+    @media (max-width: vars.$mobile) {
+      width: min(56vw, 280px);
+    }
   }
 
   .scroll-hint {

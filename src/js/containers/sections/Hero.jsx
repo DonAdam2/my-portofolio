@@ -29,23 +29,26 @@ const Hero = () => (
           <span className="name">Adam Morsi</span>
         </h1>
         <p className="role">
-          Lead Frontend Engineer <span className="arrow">→</span>{' '}
-          <span className="target-role">
-            {prefersReducedMotion ? (
-              TARGET_ROLE
-            ) : (
-              <>
-                <span className="visually-hidden">{TARGET_ROLE}</span>
-                <span aria-hidden="true">
-                  <Typewriter
-                    sentences={[TARGET_ROLE]}
-                    typingSpeed={110}
-                    isInfinite={false}
-                    color="transparent"
-                  />
-                </span>
-              </>
-            )}
+          Lead Frontend Engineer{' '}
+          <span className="role-target">
+            <span className="arrow">→</span>{' '}
+            <span className="target-role">
+              {prefersReducedMotion ? (
+                TARGET_ROLE
+              ) : (
+                <>
+                  <span className="visually-hidden">{TARGET_ROLE}</span>
+                  <span aria-hidden="true">
+                    <Typewriter
+                      sentences={[TARGET_ROLE]}
+                      typingSpeed={110}
+                      isInfinite={false}
+                      color="var(--gold)"
+                    />
+                  </span>
+                </>
+              )}
+            </span>
           </span>
         </p>
         <p className="lead">

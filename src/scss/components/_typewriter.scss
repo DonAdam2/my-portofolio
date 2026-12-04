@@ -1,9 +1,12 @@
 .typewriter {
   color: var(--color);
 
+  //blinks while the role is typed, then fades out instead of blinking forever
   .separator {
     color: var(--color);
-    animation: blinkTextCursor 0.5s infinite;
+    animation:
+      blinkTextCursor 0.5s ease-in-out 8 alternate,
+      hideTextCursor 0.4s ease 4s forwards;
   }
 }
 
@@ -13,5 +16,12 @@
   }
   to {
     opacity: 0;
+  }
+}
+
+@keyframes hideTextCursor {
+  to {
+    opacity: 0;
+    visibility: hidden;
   }
 }
