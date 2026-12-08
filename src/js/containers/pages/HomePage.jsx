@@ -17,9 +17,8 @@ import Education from '@/js/containers/sections/Education';
 import About from '@/js/containers/sections/About';
 import Contact from '@/js/containers/sections/Contact';
 
-// sectionId lets the old page urls (/about, /skills, /projects) open on their section,
 // a shared #section link scrolls to its section once the page has rendered
-const HomePage = ({ sectionId }) => {
+const HomePage = () => {
   usePauseOffscreenAnimations('.hero-art img, .journey-art, .contact-art');
 
   useEffect(() => {
@@ -28,10 +27,9 @@ const HomePage = ({ sectionId }) => {
       isFilteredWorkLink =
         hashId === 'work' && new URLSearchParams(window.location.search).has('work');
 
-    if (sectionId) scrollToSection(sectionId, false);
-    else if (isFilteredWorkLink) scrollToSection('project-list');
+    if (isFilteredWorkLink) scrollToSection('project-list');
     else if (hashId) scrollToSection(hashId);
-  }, [sectionId]);
+  }, []);
 
   useEffect(() => {
     // the page restores positions itself, the browser's own restoration would fight the scroll animation
