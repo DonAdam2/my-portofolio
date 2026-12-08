@@ -181,46 +181,50 @@ module.exports = async (env, options) => {
           fix: false,
         }),
       }),
-      new HtmlWebpackPlugin(
-        Object.assign(
-          {},
-          {
-            inject: true,
-            template: indexHtmlPath,
-            title,
-            filename: 'index.html',
-            favicon: `${publicDirPath}/assets/images/favicon/favicon.ico`,
-            faviconType: 'image/x-icon',
-            themeColors,
-            meta: {
-              title,
-              description,
-              keywords,
-              siteName,
-              'twitter:card': twitterCardType,
-              //coming from scripts/start.js file
-              url: isDevelopment ? `${devServer}:${options.port}` : url,
-              'apple-mobile-web-app-capable': 'yes',
-              'mobile-web-app-capable': 'yes',
-            },
-          },
-          !isDevelopment
-            ? {
-                minify: {
-                  removeComments: true,
-                  collapseWhitespace: true,
-                  removeRedundantAttributes: true,
-                  useShortDoctype: true,
-                  removeEmptyAttributes: true,
-                  removeStyleLinkTypeAttributes: true,
-                  keepClosingSlash: true,
-                  minifyJS: true,
-                  minifyCSS: true,
-                  minifyURLs: true,
+      // 404.html is the same page: the host serves it with a 404 status and the router shows the not found page
+      ...(isDevelopment ? ['index.html'] : ['index.html', '404.html']).map(
+        (filename) =>
+          new HtmlWebpackPlugin(
+            Object.assign(
+              {},
+              {
+                inject: true,
+                template: indexHtmlPath,
+                title,
+                filename,
+                favicon: `${publicDirPath}/assets/images/favicon/favicon.ico`,
+                faviconType: 'image/x-icon',
+                themeColors,
+                meta: {
+                  title,
+                  description,
+                  keywords,
+                  siteName,
+                  'twitter:card': twitterCardType,
+                  //coming from scripts/start.js file
+                  url: isDevelopment ? `${devServer}:${options.port}` : url,
+                  'apple-mobile-web-app-capable': 'yes',
+                  'mobile-web-app-capable': 'yes',
                 },
-              }
-            : undefined
-        )
+              },
+              !isDevelopment
+                ? {
+                    minify: {
+                      removeComments: true,
+                      collapseWhitespace: true,
+                      removeRedundantAttributes: true,
+                      useShortDoctype: true,
+                      removeEmptyAttributes: true,
+                      removeStyleLinkTypeAttributes: true,
+                      keepClosingSlash: true,
+                      minifyJS: true,
+                      minifyCSS: true,
+                      minifyURLs: true,
+                    },
+                  }
+                : undefined
+            )
+          )
       ),
     ],
   };

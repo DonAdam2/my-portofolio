@@ -110,7 +110,7 @@ module.exports = async (env, options) => {
                 },
               ]
             : []),
-          //copy redirects file from redirect to dist (netlify)
+          //copy redirects file from redirect to dist (Netlify and Cloudflare Pages)
           { from: 'redirect', to: '' },
         ],
       }),
@@ -161,9 +161,9 @@ module.exports = async (env, options) => {
         swSrc: `${srcPath}/serviceWorker/swSource.js`,
         //this is the output name of your service worker file
         swDest: 'serviceWorker.js',
-        //exclude netlify _redirects file
+        //exclude the _redirects file and the 404 page (the host serves it, the app never fetches it)
         //exclude the mandalas (dark & light): they are cached at runtime, so only the active theme is stored
-        exclude: ['_redirects', /assets\/images\/mandala\//],
+        exclude: ['_redirects', '404.html', /assets\/images\/mandala\//],
       }),
     ],
   });
